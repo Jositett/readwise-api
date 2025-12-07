@@ -1,6 +1,6 @@
 # D1 Database Setup Guide
 
-This guide explains how to properly configure and run the D1 database setup for the ReadEra backend.
+This guide explains how to properly configure and run the D1 database setup for the ReadWise backend.
 
 ## Problem Summary
 
@@ -19,7 +19,7 @@ The database setup was failing with "D1 database not found" because:
 # REMOVED: This was causing conflicts
 [[d1_databases]]
 binding = "DB"
-database_name = "readera-dev"
+database_name = "readwise-dev"
 database_id = "33d08267-79f6-4d26-8256-8ac712fe007c"
 migrations_dir = "./src/db/migrations"
 ```
@@ -31,7 +31,7 @@ workers_dev = true
 
 [[env.development.d1_databases]]
 binding = "DB"
-database_name = "readera-dev"
+database_name = "readwise-dev"
 database_id = "33d08267-79f6-4d26-8256-8ac712fe007c"
 migrations_dir = "./src/db/migrations"
 ```
@@ -43,9 +43,9 @@ Added clear comments explaining the purpose of each variable:
 # Cloudflare Resources (replace with actual IDs from your Cloudflare dashboard)
 # Note: DATABASE_ID is used for local development setup and migrations
 DATABASE_ID=33d08267-79f6-4d26-8256-8ac712fe007c
-DATABASE_NAME=readera-dev
+DATABASE_NAME=readwise-dev
 KV_NAMESPACE_ID=d4207a6444e94359b15fef06381c8dae
-R2_BUCKET_NAME=readera-content-dev
+R2_BUCKET_NAME=readwise-content-dev
 ```
 
 ### 3. Enhanced Setup Script
@@ -109,9 +109,9 @@ bun run scripts/setup-database.ts
 
 Demo Accounts:
 ==============
-Admin: admin@readera-demo.com / demo123
-User:  reader@readera-demo.com / demo123
-New:   newbie@readera-demo.com / demo123
+Admin: admin@readwise-demo.com / demo123
+User:  reader@readwise-demo.com / demo123
+New:   newbie@readwise-demo.com / demo123
 ```
 
 ## Troubleshooting
@@ -141,7 +141,7 @@ bun run db:migrate
 **Solution**:
 1. Check `.env` file has correct `DATABASE_ID`
 2. Verify `wrangler.toml` has matching database configuration
-3. Ensure you're running from the correct directory (`readera-api/`)
+3. Ensure you're running from the correct directory (`readwise-api/`)
 
 ## Database Commands
 
@@ -163,7 +163,7 @@ workers_dev = true
 
 [[env.development.d1_databases]]
 binding = "DB"                    # Required: Must be "DB"
-database_name = "readera-dev"     # Your database name
+database_name = "readwise-dev"     # Your database name
 database_id = "your-database-id"  # Your D1 database ID
 migrations_dir = "./src/db/migrations"  # Migration files location
 ```
@@ -173,7 +173,7 @@ migrations_dir = "./src/db/migrations"  # Migration files location
 ```env
 # Database configuration
 DATABASE_ID=your-d1-database-id
-DATABASE_NAME=readera-dev
+DATABASE_NAME=readwise-dev
 
 # JWT secrets (for authentication)
 JWT_SECRET=your-super-secret-jwt-key-minimum-32-characters

@@ -206,7 +206,7 @@ async function migrateFile(filePath: string, transformer: (content: string) => s
 async function migrateServices(): Promise<void> {
   console.log('🔄 Migrating services...');
   
-  const servicesDir = path.join(projectRoot, 'readera-api/src/services');
+  const servicesDir = path.join(projectRoot, 'readwise-api/src/services');
   const serviceFiles = await fs.readdir(servicesDir);
   
   for (const file of serviceFiles) {
@@ -228,7 +228,7 @@ async function migrateServices(): Promise<void> {
 async function migrateRoutes(): Promise<void> {
   console.log('🔄 Migrating routes...');
   
-  const routesDir = path.join(projectRoot, 'readera-api/src/routes');
+  const routesDir = path.join(projectRoot, 'readwise-api/src/routes');
   const routeFiles = await fs.readdir(routesDir);
   
   for (const file of routeFiles) {
@@ -284,7 +284,7 @@ If issues are encountered, the migration can be partially rolled back by:
 Note: The new error types are backward compatible with existing error handling.
 `;
 
-  await writeFile(path.join(projectRoot, 'readera-api/MIGRATION_SUMMARY.md'), summary);
+  await writeFile(path.join(projectRoot, 'readwise-api/MIGRATION_SUMMARY.md'), summary);
   console.log('✅ Migration summary created at MIGRATION_SUMMARY.md');
 }
 

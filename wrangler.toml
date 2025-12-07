@@ -1,4 +1,4 @@
-name = "readera-api"
+name = "readwise-api"
 main = "src/index.ts"
 compatibility_date = "2024-11-01"
 compatibility_flags = ["nodejs_compat"]
@@ -6,7 +6,7 @@ compatibility_flags = ["nodejs_compat"]
 # D1 Database (default environment for local development)
 [[d1_databases]]
 binding = "DB"
-database_name = "readera-dev"
+database_name = "readwise-dev"
 database_id = "33d08267-79f6-4d26-8256-8ac712fe007c"
 migrations_dir = "./src/db/migrations"
 
@@ -17,7 +17,7 @@ workers_dev = true
 # D1 Database (development environment)
 [[env.development.d1_databases]]
 binding = "DB"
-database_name = "readera-dev"
+database_name = "readwise-dev"
 database_id = "33d08267-79f6-4d26-8256-8ac712fe007c"
 migrations_dir = "./src/db/migrations"
 
@@ -42,11 +42,11 @@ JWT_REFRESH_SECRET = "devrefresh123"
 
 # Production
 [env.production]
-route = { pattern = "api.readera.com/*", zone_name = "readera.com" }
+route = { pattern = "api.readwise.com/*", zone_name = "readwise.com" }
 
 [[env.production.d1_databases]]
 binding = "DB"
-database_name = "readera-production"
+database_name = "readwise-production"
 database_id = "8d2538b1-4ffb-4608-ad64-8082948e858e"
 
 [[env.production.kv_namespaces]]
@@ -60,7 +60,7 @@ pattern = "*/5 * * * *"
 
 [env.production.vars]
 ENVIRONMENT = "production"
-FRONTEND_URL = "https://readera.com"
+FRONTEND_URL = "https://readwise.com"
 
 # Secrets (set via wrangler secret put)
 # JWT_SECRET

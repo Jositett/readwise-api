@@ -34,10 +34,10 @@ export CLOUDFLARE_API_TOKEN="your-api-token"
 
 ```bash
 # Create the database
-wrangler d1 create readera-dev
+wrangler d1 create readwise-dev
 
 # Expected output:
-# ⬢  Created DB database readera-dev
+# ⬢  Created DB database readwise-dev
 # ⬢  ID: 12345678-1234-1234-1234-123456789012
 # ⬢  Use this ID to connect to the database
 
@@ -49,7 +49,7 @@ export DEV_D1_ID="12345678-1234-1234-1234-123456789012"
 
 ```bash
 # Create the production database
-wrangler d1 create readera-production
+wrangler d1 create readwise-production
 
 # Store the ID for later use
 export PROD_D1_ID="87654321-4321-4321-4321-210987654321"
@@ -74,34 +74,34 @@ bun run db:migrate:prod
 
 ```bash
 # Create the bucket
-wrangler r2 bucket create readera-content-dev
+wrangler r2 bucket create readwise-content-dev
 
 # Configure CORS for development
-wrangler r2 bucket configure readera-content-dev \
+wrangler r2 bucket configure readwise-content-dev \
   --allowed-headers="*" \
   --allowed-methods="GET,PUT,DELETE,HEAD,POST" \
   --allowed-origin="http://localhost:3000,http://127.0.0.1:3000" \
   --max-age-secs=86400
 
 # Set lifecycle rules for development (auto-delete after 30 days)
-wrangler r2 object delete --prefix "temp/" --bucket readera-content-dev
+wrangler r2 object delete --prefix "temp/" --bucket readwise-content-dev
 ```
 
 #### Create Production Bucket
 
 ```bash
 # Create the production bucket
-wrangler r2 bucket create readera-content
+wrangler r2 bucket create readwise-content
 
 # Configure CORS for production
-wrangler r2 bucket configure readera-content \
+wrangler r2 bucket configure readwise-content \
   --allowed-headers="*" \
   --allowed-methods="GET,PUT,DELETE,HEAD,POST" \
-  --allowed-origin="https://readera.com,https://www.readera.com" \
+  --allowed-origin="https://readwise.com,https://www.readwise.com" \
   --max-age-secs=86400
 
 # Set lifecycle rules for production (auto-delete failed uploads after 7 days)
-wrangler r2 object delete --prefix "uploads/incomplete/" --bucket readera-content
+wrangler r2 object delete --prefix "uploads/incomplete/" --bucket readwise-content
 ```
 
 ### 3. KV Namespace Setup
@@ -110,7 +110,7 @@ wrangler r2 object delete --prefix "uploads/incomplete/" --bucket readera-conten
 
 ```bash
 # Create the namespace
-wrangler kv:namespace create "READERA_CACHE_DEV"
+wrangler kv:namespace create "READWISE_CACHE_DEV"
 
 # Expected output:
 # ⬢  Success! Created namespace with id 11111111111111111111111111111111
@@ -123,7 +123,7 @@ export DEV_KV_ID="11111111111111111111111111111111"
 
 ```bash
 # Create the production namespace
-wrangler kv:namespace create "READERA_CACHE_PROD"
+wrangler kv:namespace create "READWISE_CACHE_PROD"
 
 # Store the ID
 export PROD_KV_ID="22222222222222222222222222222222"
@@ -135,32 +135,32 @@ export PROD_KV_ID="22222222222222222222222222222222"
 
 ```bash
 # Create the queue
-wrangler queues create readera-jobs
+wrangler queues create readwise-jobs
 
 # Create dead letter queue for failed jobs
-wrangler queues create readera-jobs-dlq
+wrangler queues create readwise-jobs-dlq
 
 # Configure queue settings
-wrangler queues update readera-jobs \
+wrangler queues update readwise-jobs \
   --max-batch-size=10 \
   --max-batch-timeout=30 \
-  --dead-letter-queue=readera-jobs-dlq
+  --dead-letter-queue=readwise-jobs-dlq
 ```
 
 #### Create Production Queue
 
 ```bash
 # Create the production queue
-wrangler queues create readera-jobs-prod
+wrangler queues create readwise-jobs-prod
 
 # Create production dead letter queue
-wrangler queues create readera-jobs-prod-dlq
+wrangler queues create readwise-jobs-prod-dlq
 
 # Configure production queue settings
-wrangler queues update readera-jobs-prod \
+wrangler queues update readwise-jobs-prod \
   --max-batch-size=50 \
   --max-batch-timeout=60 \
-  --dead-letter-queue=readera-jobs-prod-dlq
+  --dead-letter-queue=readwise-jobs-prod-dlq
 ```
 
 ### 5. Complete Environment Configuration
@@ -171,7 +171,7 @@ wrangler queues update readera-jobs-prod \
 # Set environment variables
 wrangler vars set ENVIRONMENT --env development --value development
 wrangler vars set FRONTEND_URL --env development --value "http://localhost:3000"
-wrangler vars set CLOUDFLARE_R2_BUCKET --env development --value "readera-content-dev"
+wrangler vars set CLOUDFLARE_R2_BUCKET --env development --value "readwise-content-dev"
 wrangler vars set CLOUDFLARE_ACCOUNT_ID --env development --value "$CLOUDFLARE_ACCOUNT_ID"
 wrangler vars set CLOUDFLARE_D1_DATABASE_ID --env development --value "$DEV_D1_ID"
 
@@ -189,8 +189,8 @@ echo "https://your-sentry-dsn@sentry.io/project-id" | wrangler secret put SENTRY
 ```bash
 # Set environment variables
 wrangler vars set ENVIRONMENT --env production --value production
-wrangler vars set FRONTEND_URL --env production --value "https://readera.com"
-wrangler vars set CLOUDFLARE_R2_BUCKET --env production --value "readera-content"
+wrangler vars set FRONTEND_URL --env production --value "https://readwise.com"
+wrangler vars set CLOUDFLARE_R2_BUCKET --env production --value "readwise-content"
 wrangler vars set CLOUDFLARE_ACCOUNT_ID --env production --value "$CLOUDFLARE_ACCOUNT_ID"
 wrangler vars set CLOUDFLARE_D1_DATABASE_ID --env production --value "$PROD_D1_ID"
 
@@ -236,7 +236,7 @@ DELETE FROM highlights WHERE created_at < datetime('now', '-2 years');
 
 ```bash
 # Set lifecycle rules to auto-delete old files
-wrangler r2 object delete --prefix "temp/" --bucket readera-content --older-than 7
+wrangler r2 object delete --prefix "temp/" --bucket readwise-content --older-than 7
 
 # Compress files before upload
 gzip -r uploads/
@@ -295,16 +295,16 @@ export class BatchFileProcessor {
 
 ```bash
 # Check D1 usage
-wrangler d1 execute readera-production --command "SELECT COUNT(*) FROM content;"
+wrangler d1 execute readwise-production --command "SELECT COUNT(*) FROM content;"
 
 # Check R2 storage usage
-wrangler r2 object list --bucket readera-content | wc -l
+wrangler r2 object list --bucket readwise-content | wc -l
 
 # Check KV usage
-wrangler kv:namespace get-stats --binding READERA_CACHE_PROD
+wrangler kv:namespace get-stats --binding READWISE_CACHE_PROD
 
 # Check Queue usage
-wrangler queues get-stats --queue readera-jobs-prod
+wrangler queues get-stats --queue readwise-jobs-prod
 ```
 
 ## 🏗️ Development vs Production Setup
@@ -313,11 +313,11 @@ wrangler queues get-stats --queue readera-jobs-prod
 
 | Aspect | Development | Production |
 |--------|-------------|------------|
-| **Database** | readera-dev | readera-production |
-| **R2 Bucket** | readera-content-dev | readera-content |
-| **KV Namespace** | READERA_CACHE_DEV | READERA_CACHE_PROD |
-| **Queue** | readera-jobs | readera-jobs-prod |
-| **CORS** | localhost:3000 | readera.com |
+| **Database** | readwise-dev | readwise-production |
+| **R2 Bucket** | readwise-content-dev | readwise-content |
+| **KV Namespace** | READWISE_CACHE_DEV | READWISE_CACHE_PROD |
+| **Queue** | readwise-jobs | readwise-jobs-prod |
+| **CORS** | localhost:3000 | readwise.com |
 | **Rate Limits** | Higher limits | Stricter limits |
 | **Logging** | Debug level | Error level |
 | **Error Handling** | Detailed errors | User-friendly errors |
@@ -328,19 +328,19 @@ wrangler queues get-stats --queue readera-jobs-prod
 ```toml
 # wrangler.toml - Development
 [env.development]
-name = "readera-api-dev"
+name = "readwise-api-dev"
 workers_dev = true
 
 # D1
 [[env.development.d1_databases]]
 binding = "DB"
-database_name = "readera-dev"
+database_name = "readwise-dev"
 database_id = "${DEV_D1_ID}"
 
 # R2
 [[env.development.r2_buckets]]
 binding = "R2"
-bucket_name = "readera-content-dev"
+bucket_name = "readwise-content-dev"
 
 # KV
 [[env.development.kv_namespaces]]
@@ -351,13 +351,13 @@ preview_id = "${DEV_KV_ID}"
 # Queue
 [[env.development.queues.producers]]
 binding = "QUEUE"
-queue = "readera-jobs"
+queue = "readwise-jobs"
 
 [[env.development.queues.consumers]]
-queue = "readera-jobs"
+queue = "readwise-jobs"
 max_batch_size = 10
 max_batch_timeout = 30
-dead_letter_queue = "readera-jobs-dlq"
+dead_letter_queue = "readwise-jobs-dlq"
 
 # Variables
 [env.development.vars]
@@ -371,19 +371,19 @@ LOG_LEVEL = "debug"
 ```toml
 # wrangler.toml - Production
 [env.production]
-name = "readera-api"
-route = { pattern = "api.readera.com/*", zone_name = "readera.com" }
+name = "readwise-api"
+route = { pattern = "api.readwise.com/*", zone_name = "readwise.com" }
 
 # D1
 [[env.production.d1_databases]]
 binding = "DB"
-database_name = "readera-production"
+database_name = "readwise-production"
 database_id = "${PROD_D1_ID}"
 
 # R2
 [[env.production.r2_buckets]]
 binding = "R2"
-bucket_name = "readera-content"
+bucket_name = "readwise-content"
 
 # KV
 [[env.production.kv_namespaces]]
@@ -393,18 +393,18 @@ id = "${PROD_KV_ID}"
 # Queue
 [[env.production.queues.producers]]
 binding = "QUEUE"
-queue = "readera-jobs-prod"
+queue = "readwise-jobs-prod"
 
 [[env.production.queues.consumers]]
-queue = "readera-jobs-prod"
+queue = "readwise-jobs-prod"
 max_batch_size = 50
 max_batch_timeout = 60
-dead_letter_queue = "readera-jobs-prod-dlq"
+dead_letter_queue = "readwise-jobs-prod-dlq"
 
 # Variables
 [env.production.vars]
 ENVIRONMENT = "production"
-FRONTEND_URL = "https://readera.com"
+FRONTEND_URL = "https://readwise.com"
 LOG_LEVEL = "error"
 ```
 
@@ -431,7 +431,7 @@ export function getConfig(env: string): EnvironmentConfig {
   if (env === 'production') {
     return {
       environment: 'production',
-      frontendUrl: process.env.FRONTEND_URL || 'https://readera.com',
+      frontendUrl: process.env.FRONTEND_URL || 'https://readwise.com',
       logLevel: 'error',
       rateLimits: {
         windowMs: 900000, // 15 minutes
@@ -859,21 +859,21 @@ describe('Integration Tests', () => {
 
 ```bash
 # Test production deployment
-curl https://api.readera.com/health
+curl https://api.readwise.com/health
 
 # Test CORS
-curl -H "Origin: https://readera.com" \
+curl -H "Origin: https://readwise.com" \
      -H "Access-Control-Request-Method: POST" \
      -H "Access-Control-Request-Headers: Content-Type" \
-     -X OPTIONS https://api.readera.com/
+     -X OPTIONS https://api.readwise.com/
 
 # Test rate limiting
 for i in {1..150}; do curl -s -o /dev/null -w "%{http_code}\n" \
   -H "Authorization: Bearer test-token" \
-  https://api.readera.com/api/v1/test; done
+  https://api.readwise.com/api/v1/test; done
 
 # Test database performance
-wrangler d1 execute readera-production \
+wrangler d1 execute readwise-production \
   --command "EXPLAIN QUERY PLAN SELECT * FROM content WHERE user_id = 'test-user';"
 ```
 
@@ -886,7 +886,7 @@ npm install -g artillery
 # Create load test config
 cat > load-test.yml << EOF
 config:
-  target: 'https://api.readera.com'
+  target: 'https://api.readwise.com'
   phases:
     - duration: 60
       arrivalRate: 10
@@ -948,7 +948,7 @@ bun test:integration
 wrangler publish --env production
 
 # 5. Verify deployment
-curl https://api.readera.com/health
+curl https://api.readwise.com/health
 
 # 6. Run production tests
 bun test:production

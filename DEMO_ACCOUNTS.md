@@ -13,7 +13,7 @@ The demo seed script creates three types of user accounts with different levels 
 ## Demo Accounts
 
 ### Admin User
-- **Email**: `admin@readera-demo.com`
+- **Email**: `admin@readwise-demo.com`
 - **Password**: `demo123`
 - **Role**: Admin
 - **Tier**: Enterprise
@@ -27,7 +27,7 @@ The demo seed script creates three types of user accounts with different levels 
 - Full reading history with detailed metadata
 
 ### Regular User
-- **Email**: `reader@readera-demo.com`
+- **Email**: `reader@readwise-demo.com`
 - **Password**: `demo123`
 - **Role**: User
 - **Tier**: Premium
@@ -41,7 +41,7 @@ The demo seed script creates three types of user accounts with different levels 
 - Realistic reading patterns
 
 ### New User
-- **Email**: `newbie@readera-demo.com`
+- **Email**: `newbie@readwise-demo.com`
 - **Password**: `demo123`
 - **Role**: User
 - **Tier**: Free
@@ -159,7 +159,7 @@ bun run db:seed:demo
 ## Security Notes
 
 - All passwords are set to `demo123` for easy testing
-- Demo accounts are clearly marked with `@readera-demo.com` emails
+- Demo accounts are clearly marked with `@readwise-demo.com` emails
 - Data is designed for testing only - not for production use
 - Seeding is restricted to development environment only
 
@@ -177,7 +177,7 @@ To remove demo data:
 
 ```sql
 -- Delete demo users and related data
-DELETE FROM users WHERE email LIKE '%@readera-demo.com';
+DELETE FROM users WHERE email LIKE '%@readwise-demo.com';
 -- Related data will be cascade deleted due to foreign keys
 ```
 

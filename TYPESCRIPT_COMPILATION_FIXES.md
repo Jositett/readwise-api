@@ -1,6 +1,6 @@
 # TypeScript Compilation Fixes
 
-This document contains all the fixes needed to resolve TypeScript compilation errors in the readera-api project.
+This document contains all the fixes needed to resolve TypeScript compilation errors in the readwise-api project.
 
 ## Summary
 The TypeScript compilation check (`bun tsc --noEmit`) revealed **68 errors** across **12 different files**. These errors fall into several categories:
@@ -301,7 +301,7 @@ await this.errorTrackingService.cleanupOldLogs(this.db as any, 30);
 
 After applying all fixes, run:
 ```bash
-cd readera-api
+cd readwise-api
 bun tsc --noEmit
 ```
 

@@ -1,5 +1,5 @@
 @echo off
-echo 🚀 Setting up ReadEra Backend Development Environment...
+echo 🚀 Setting up ReadWise Backend Development Environment...
 
 REM Check if submodules are initialized
 if not exist "src\db\schema.ts" (
@@ -37,10 +37,10 @@ if not exist ".env" (
     echo 📝 Creating .env file...
     echo # Database > .env
     echo DATABASE_ID=your-d1-database-id >> .env
-    echo DATABASE_NAME=readera-dev >> .env
+    echo DATABASE_NAME=readwise-dev >> .env
     echo > .env
     echo KV_NAMESPACE_ID=your-kv-id >> .env
-    echo R2_BUCKET_NAME=readera-content >> .env
+    echo R2_BUCKET_NAME=readwise-content >> .env
     echo > .env
     echo # Secrets (use wrangler secret put for production) > .env
     echo JWT_SECRET=your-super-secret-jwt-key-minimum-32-characters >> .env

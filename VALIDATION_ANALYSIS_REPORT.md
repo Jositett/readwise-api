@@ -10,8 +10,8 @@ This report provides a comprehensive analysis of input validation vulnerabilitie
 
 **✅ Available Tools:**
 
-- **Validation Middleware** ([`validation.ts`](readera-api/src/middleware/validation.ts:1)): Comprehensive middleware with 9 validation functions
-- **Zod Schemas** ([`validators.ts`](readera-api/src/lib/validators.ts:1)): Extensive validation schemas for all entities
+- **Validation Middleware** ([`validation.ts`](readwise-api/src/middleware/validation.ts:1)): Comprehensive middleware with 9 validation functions
+- **Zod Schemas** ([`validators.ts`](readwise-api/src/lib/validators.ts:1)): Extensive validation schemas for all entities
 - **Error Handling**: Well-structured error response patterns
 - **Rate Limiting**: Built-in rate limiting capabilities
 - **Input Sanitization**: Sanitization middleware available
@@ -33,21 +33,21 @@ This report provides a comprehensive analysis of input validation vulnerabilitie
 - **Affected Endpoints:** All endpoints with dynamic parameters
 - **Current State:** Raw user input used directly in database queries
 - **Impact:** Data breach, unauthorized database access, data corruption
-- **Example:** [`content.ts:77`](readera-api/src/routes/content.ts:77) - `contentId` parameter not validated before database query
+- **Example:** [`content.ts:77`](readwise-api/src/routes/content.ts:77) - `contentId` parameter not validated before database query
 
 #### 2. Insecure Direct Object References (IDOR)
 
 - **Affected Endpoints:** All endpoints with ID parameters
 - **Current State:** ID parameters not validated for format or ownership
 - **Impact:** Users can access other users' data by manipulating IDs
-- **Example:** [`progress.ts:117`](readera-api/src/routes/progress.ts:117) - User can access any progress record by changing `contentId`
+- **Example:** [`progress.ts:117`](readwise-api/src/routes/progress.ts:117) - User can access any progress record by changing `contentId`
 
 #### 3. Input Validation Bypass
 
 - **Affected Endpoints:** Endpoints without validation middleware
 - **Current State:** No validation of input types, formats, or ranges
 - **Impact:** Data corruption, application crashes, security bypass
-- **Example:** [`auth.ts:16`](readera-api/src/routes/auth.ts:16) - Registration data not validated before processing
+- **Example:** [`auth.ts:16`](readwise-api/src/routes/auth.ts:16) - Registration data not validated before processing
 
 ### 🟡 Medium Priority Issues
 
@@ -56,14 +56,14 @@ This report provides a comprehensive analysis of input validation vulnerabilitie
 - **Affected Endpoints:** All public endpoints
 - **Current State:** No rate limiting or payload size restrictions
 - **Impact:** Service disruption, resource exhaustion
-- **Example:** [`search.ts:15`](readera-api/src/routes/search.ts:15) - Search endpoint can be flooded with requests
+- **Example:** [`search.ts:15`](readwise-api/src/routes/search.ts:15) - Search endpoint can be flooded with requests
 
 #### 5. Data Integrity Issues
 
 - **Affected Endpoints:** All endpoints accepting user input
 - **Current State:** No type checking or format validation
 - **Impact:** Invalid data in database, application errors
-- **Example:** [`bookmarks.ts:34`](readera-api/src/routes/bookmarks.ts:34) - Bookmark position not validated for format
+- **Example:** [`bookmarks.ts:34`](readwise-api/src/routes/bookmarks.ts:34) - Bookmark position not validated for format
 
 ## Detailed Endpoint Analysis
 
@@ -417,20 +417,20 @@ app.put('/users/:userId', authMiddleware(), validateBody(adminUserUpdateSchema),
 
 ### Route Files (9 files)
 
-1. `readera-api/src/routes/auth.ts` - Authentication endpoints
-2. `readera-api/src/routes/users.ts` - User management endpoints
-3. `readera-api/src/routes/content.ts` - Content management endpoints
-4. `readera-api/src/routes/chapters.ts` - Chapter management endpoints
-5. `readera-api/src/routes/progress.ts` - Progress tracking endpoints
-6. `readera-api/src/routes/bookmarks.ts` - Bookmark management endpoints
-7. `readera-api/src/routes/highlights.ts` - Highlight management endpoints
-8. `readera-api/src/routes/search.ts` - Search endpoints (partial)
-9. `readera-api/src/routes/admin.ts` - Admin endpoints
+1. `readwise-api/src/routes/auth.ts` - Authentication endpoints
+2. `readwise-api/src/routes/users.ts` - User management endpoints
+3. `readwise-api/src/routes/content.ts` - Content management endpoints
+4. `readwise-api/src/routes/chapters.ts` - Chapter management endpoints
+5. `readwise-api/src/routes/progress.ts` - Progress tracking endpoints
+6. `readwise-api/src/routes/bookmarks.ts` - Bookmark management endpoints
+7. `readwise-api/src/routes/highlights.ts` - Highlight management endpoints
+8. `readwise-api/src/routes/search.ts` - Search endpoints (partial)
+9. `readwise-api/src/routes/admin.ts` - Admin endpoints
 
 ### Supporting Files (2 files)
 
-1. `readera-api/src/lib/validators.ts` - Add missing schemas
-2. `readera-api/src/middleware/validation.ts` - Enhance error handling
+1. `readwise-api/src/lib/validators.ts` - Add missing schemas
+2. `readwise-api/src/middleware/validation.ts` - Enhance error handling
 
 ## Conclusion
 

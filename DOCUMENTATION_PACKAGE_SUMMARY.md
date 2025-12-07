@@ -537,10 +537,10 @@ This documentation package provides:
 
 ### **File Locations**
 
-All documentation files are located in the `readera-api/` directory:
+All documentation files are located in the `readwise-api/` directory:
 
 ```
-readera-api/
+readwise-api/
 ├── DOCUMENTATION_PACKAGE_SUMMARY.md     # This file
 ├── EXECUTIVE_OVERVIEW.md                # Executive summary
 ├── PROJECT_SUMMARY_REPORT.md            # Technical analysis

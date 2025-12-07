@@ -43,9 +43,9 @@ try {
   console.log('\n🎉 Database setup complete!')
   console.log('\nDemo Accounts:')
   console.log('==============')
-  console.log('Admin: admin@readera-demo.com / demo123')
-  console.log('User:  reader@readera-demo.com / demo123')
-  console.log('New:   newbie@readera-demo.com / demo123')
+  console.log('Admin: admin@readwise-demo.com / demo123')
+  console.log('User:  reader@readwise-demo.com / demo123')
+  console.log('New:   newbie@readwise-demo.com / demo123')
 
 } catch (error) {
   console.error('❌ Database setup failed:', error)

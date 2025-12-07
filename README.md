@@ -36,7 +36,7 @@ A comprehensive, production-ready backend API for the Readera reading platform, 
 ## 📁 Project Structure
 
 ```
-readera-api/
+readwise-api/
 ├── src/
 │   ├── db/                 # Database layer
 │   │   ├── schema.ts       # Drizzle ORM schema definitions
@@ -102,7 +102,7 @@ readera-api/
 
    ```bash
    git clone <repository-url>
-   cd readera-api
+   cd readwise-api
    ```
 
 2. **Install dependencies**:
@@ -152,13 +152,13 @@ BCRYPT_ROUNDS=12
 # Cloudflare R2 (File Storage)
 CLOUDFLARE_R2_ACCESS_KEY_ID="your-access-key"
 CLOUDFLARE_R2_SECRET_ACCESS_KEY="your-secret-key"
-CLOUDFLARE_R2_BUCKET="readera-files"
+CLOUDFLARE_R2_BUCKET="readwise-files"
 CLOUDFLARE_R2_ACCOUNT_ID="your-account-id"
 
 # Email (Optional)
 EMAIL_PROVIDER="resend"
 EMAIL_API_KEY="your-resend-api-key"
-EMAIL_FROM="noreply@readera.com"
+EMAIL_FROM="noreply@readwise.com"
 
 # Frontend URL
 FRONTEND_URL="http://localhost:3000"
@@ -200,20 +200,20 @@ wrangler login
 export CLOUDFLARE_ACCOUNT_ID="your-account-id"
 
 # Create D1 database
-wrangler d1 create readera-dev
-wrangler d1 create readera-production
+wrangler d1 create readwise-dev
+wrangler d1 create readwise-production
 
 # Create R2 buckets
-wrangler r2 bucket create readera-content-dev
-wrangler r2 bucket create readera-content
+wrangler r2 bucket create readwise-content-dev
+wrangler r2 bucket create readwise-content
 
 # Create KV namespaces
-wrangler kv:namespace create "READERA_CACHE_DEV"
-wrangler kv:namespace create "READERA_CACHE_PROD"
+wrangler kv:namespace create "READWISE_CACHE_DEV"
+wrangler kv:namespace create "READWISE_CACHE_PROD"
 
 # Create queues
-wrangler queues create readera-jobs
-wrangler queues create readera-jobs-prod
+wrangler queues create readwise-jobs
+wrangler queues create readwise-jobs-prod
 ```
 
 #### 2. Environment Configuration
@@ -222,7 +222,7 @@ wrangler queues create readera-jobs-prod
 # Set environment variables
 wrangler vars set ENVIRONMENT --env development --value development
 wrangler vars set FRONTEND_URL --env development --value "http://localhost:3000"
-wrangler vars set CLOUDFLARE_R2_BUCKET --env development --value "readera-content-dev"
+wrangler vars set CLOUDFLARE_R2_BUCKET --env development --value "readwise-content-dev"
 
 # Set secrets (interactive prompts)
 wrangler secret put JWT_SECRET --env development
@@ -279,8 +279,8 @@ curl https://your-subdomain.workers.dev/health
 ```bash
 # Set production environment variables
 wrangler vars set ENVIRONMENT --env production --value production
-wrangler vars set FRONTEND_URL --env production --value "https://readera.com"
-wrangler vars set CLOUDFLARE_R2_BUCKET --env production --value "readera-content"
+wrangler vars set FRONTEND_URL --env production --value "https://readwise.com"
+wrangler vars set CLOUDFLARE_R2_BUCKET --env production --value "readwise-content"
 
 # Set production secrets
 wrangler secret put JWT_SECRET --env production
@@ -294,7 +294,7 @@ wrangler secret put STRIPE_WEBHOOK_SECRET --env production
 wrangler publish --env production
 
 # Verify production deployment
-curl https://api.readera.com/health
+curl https://api.readwise.com/health
 ```
 
 ### Post-Deployment Verification
@@ -303,24 +303,24 @@ After deployment, verify all components are working:
 
 ```bash
 # 1. Health check
-curl -f https://api.readera.com/health
+curl -f https://api.readwise.com/health
 
 # 2. Test authentication
-curl -X POST https://api.readera.com/api/v1/auth/register \
+curl -X POST https://api.readwise.com/api/v1/auth/register \
   -H "Content-Type: application/json" \
   -d '{"email":"test@example.com","password":"password123","name":"Test User"}'
 
 # 3. Test file upload (if R2 is configured)
-curl -X POST https://api.readera.com/api/v1/upload \
+curl -X POST https://api.readwise.com/api/v1/upload \
   -H "Authorization: Bearer your-jwt-token" \
   -F "file=@test.epub"
 
 # 4. Test cache (if KV is configured)
-curl -X GET https://api.readera.com/api/v1/cache/test \
+curl -X GET https://api.readwise.com/api/v1/cache/test \
   -H "Authorization: Bearer your-jwt-token"
 
 # 5. Test queue (if queues are configured)
-curl -X POST https://api.readera.com/api/v1/queue/test \
+curl -X POST https://api.readwise.com/api/v1/queue/test \
   -H "Authorization: Bearer your-jwt-token" \
   -H "Content-Type: application/json" \
   -d '{"test": "job"}'
@@ -330,22 +330,22 @@ curl -X POST https://api.readera.com/api/v1/queue/test \
 
 #### Development Environment
 
-- **URL**: `https://readera-api-dev.your-subdomain.workers.dev`
-- **Database**: `readera-dev` (D1)
-- **R2 Bucket**: `readera-content-dev`
-- **KV Namespace**: `READERA_CACHE_DEV`
-- **Queue**: `readera-jobs`
+- **URL**: `https://readwise-api-dev.your-subdomain.workers.dev`
+- **Database**: `readwise-dev` (D1)
+- **R2 Bucket**: `readwise-content-dev`
+- **KV Namespace**: `READWISE_CACHE_DEV`
+- **Queue**: `readwise-jobs`
 - **CORS**: `http://localhost:3000`
 - **Rate Limits**: Higher limits for development
 
 #### Production Environment
 
-- **URL**: `https://api.readera.com`
-- **Database**: `readera-production` (D1)
-- **R2 Bucket**: `readera-content`
-- **KV Namespace**: `READERA_CACHE_PROD`
-- **Queue**: `readera-jobs-prod`
-- **CORS**: `https://readera.com, https://www.readera.com`
+- **URL**: `https://api.readwise.com`
+- **Database**: `readwise-production` (D1)
+- **R2 Bucket**: `readwise-content`
+- **KV Namespace**: `READWISE_CACHE_PROD`
+- **Queue**: `readwise-jobs-prod`
+- **CORS**: `https://readwise.com, https://www.readwise.com`
 - **Rate Limits**: Stricter limits for production
 
 ### Monitoring & Maintenance
@@ -354,19 +354,19 @@ curl -X POST https://api.readera.com/api/v1/queue/test \
 
 ```bash
 # Check application health
-curl https://api.readera.com/health
+curl https://api.readwise.com/health
 
 # Check database connectivity
-curl https://api.readera.com/health/db
+curl https://api.readwise.com/health/db
 
 # Check R2 connectivity
-curl https://api.readera.com/health/r2
+curl https://api.readwise.com/health/r2
 
 # Check KV connectivity
-curl https://api.readera.com/health/kv
+curl https://api.readwise.com/health/kv
 
 # Check Queue connectivity
-curl https://api.readera.com/health/queue
+curl https://api.readwise.com/health/queue
 ```
 
 #### Performance Monitoring
@@ -376,24 +376,24 @@ curl https://api.readera.com/health/queue
 wrangler tail --env production
 
 # Check resource usage
-wrangler d1 execute readera-production --command "SELECT COUNT(*) FROM content;"
-wrangler r2 object list --bucket readera-content | wc -l
+wrangler d1 execute readwise-production --command "SELECT COUNT(*) FROM content;"
+wrangler r2 object list --bucket readwise-content | wc -l
 ```
 
 #### Cost Monitoring
 
 ```bash
 # Check D1 usage
-wrangler d1 execute readera-production --command "SELECT sqlite_version();"
+wrangler d1 execute readwise-production --command "SELECT sqlite_version();"
 
 # Check R2 storage usage
-wrangler r2 object list --bucket readera-content --prefix "uploads/" | jq '. | length'
+wrangler r2 object list --bucket readwise-content --prefix "uploads/" | jq '. | length'
 
 # Check KV usage
-wrangler kv:namespace get-stats --binding READERA_CACHE_PROD
+wrangler kv:namespace get-stats --binding READWISE_CACHE_PROD
 
 # Check Queue usage
-wrangler queues get-stats --queue readera-jobs-prod
+wrangler queues get-stats --queue readwise-jobs-prod
 ```
 
 ### Troubleshooting Common Issues
@@ -445,7 +445,7 @@ wrangler deployments --env production
 wrangler rollback --env production
 
 # Verify rollback
-curl https://api.readera.com/health
+curl https://api.readwise.com/health
 ```
 
 ### Security Considerations
@@ -715,10 +715,10 @@ bun run start
 
 ```bash
 # Build Docker image
-docker build -t readera-api .
+docker build -t readwise-api .
 
 # Run container
-docker run -p 3000:3000 readera-api
+docker run -p 3000:3000 readwise-api
 ```
 
 ## 🔒 Security
@@ -1238,8 +1238,8 @@ bun run test
 For support and questions:
 
 - Create an [issue](../../issues)
-- Join our [Discord](https://discord.gg/readera) (if available)
-- Email: <support@readera.com>
+- Join our [Discord](https://discord.gg/readwise) (if available)
+- Email: <support@readwise.com>
 
 ## 🚨 Troubleshooting
 
@@ -1295,7 +1295,7 @@ bun run tsc --noEmit
 wrangler d1 list
 
 # Test database connection
-wrangler d1 execute readera-dev --command "SELECT sqlite_version();"
+wrangler d1 execute readwise-dev --command "SELECT sqlite_version();"
 
 # Check environment variables
 echo $CLOUDFLARE_D1_DATABASE_ID
@@ -1303,7 +1303,7 @@ echo $CLOUDFLARE_D1_DATABASE_ID
 
 **Solution**:
 
-1. Create D1 database: `wrangler d1 create readera-dev`
+1. Create D1 database: `wrangler d1 create readwise-dev`
 2. Set correct database ID in environment variables
 3. Verify API token has D1 permissions
 
@@ -1316,7 +1316,7 @@ echo $CLOUDFLARE_D1_DATABASE_ID
 wrangler r2 bucket list
 
 # Check CORS configuration
-wrangler r2 bucket get-cors readera-content-dev
+wrangler r2 bucket get-cors readwise-content-dev
 
 # Test R2 access
 wrangler dev --env development
@@ -1324,7 +1324,7 @@ wrangler dev --env development
 
 **Solution**:
 
-1. Create R2 bucket: `wrangler r2 bucket create readera-content-dev`
+1. Create R2 bucket: `wrangler r2 bucket create readwise-content-dev`
 2. Configure CORS properly
 3. Verify bucket name in environment variables
 
@@ -1343,7 +1343,7 @@ wrangler kv:key get --binding KV test-key --env development
 
 **Solution**:
 
-1. Create KV namespace: `wrangler kv:namespace create "READERA_CACHE_DEV"`
+1. Create KV namespace: `wrangler kv:namespace create "READWISE_CACHE_DEV"`
 2. Update wrangler.toml with real namespace ID
 3. Verify namespace binding
 
@@ -1356,7 +1356,7 @@ wrangler kv:key get --binding KV test-key --env development
 wrangler queues list
 
 # Check queue configuration
-wrangler queues get-config readera-jobs
+wrangler queues get-config readwise-jobs
 
 # Test queue connection
 wrangler dev --env development
@@ -1364,7 +1364,7 @@ wrangler dev --env development
 
 **Solution**:
 
-1. Create queue: `wrangler queues create readera-jobs`
+1. Create queue: `wrangler queues create readwise-jobs`
 2. Configure queue consumers in wrangler.toml
 3. Verify queue name in environment variables
 
@@ -1426,7 +1426,7 @@ bun run verify:d1
 bun run dev
 
 # 5. Test production deployment
-curl https://api.readera.com/health
+curl https://api.readwise.com/health
 ```
 
 ### Getting Help
@@ -1475,10 +1475,10 @@ bun install --force
 bun run tsc --noEmit --incremental false
 
 # 4. Recreate all resources
-wrangler d1 create readera-dev --force
-wrangler r2 bucket create readera-content-dev --force
-wrangler kv:namespace create "READERA_CACHE_DEV" --force
-wrangler queues create readera-jobs --force
+wrangler d1 create readwise-dev --force
+wrangler r2 bucket create readwise-content-dev --force
+wrangler kv:namespace create "READWISE_CACHE_DEV" --force
+wrangler queues create readwise-jobs --force
 
 # 5. Reset environment variables
 wrangler vars delete --env development VAR_NAME
@@ -1506,10 +1506,10 @@ CREATE INDEX idx_content_created_at ON content(created_at);
 
 ```bash
 # Check storage usage
-wrangler r2 object list --bucket readera-content | wc -l
+wrangler r2 object list --bucket readwise-content | wc -l
 
 # Set lifecycle rules
-wrangler r2 object delete --prefix "temp/" --bucket readera-content --older-than 7
+wrangler r2 object delete --prefix "temp/" --bucket readwise-content --older-than 7
 ```
 
 #### KV Rate Limiting

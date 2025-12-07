@@ -1,5 +1,5 @@
 {
-  "name": "readera-api",
+  "name": "readwise-api",
   "module": "index.ts",
   "type": "module",
   "private": true,
@@ -12,8 +12,8 @@
     "deploy": "wrangler deploy",
     "deploy:prod": "wrangler deploy --env production",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "wrangler d1 migrations apply readera-dev --local",
-    "db:migrate:prod": "wrangler d1 migrations apply readera-production --remote",
+    "db:migrate": "wrangler d1 migrations apply readwise-dev --local",
+    "db:migrate:prod": "wrangler d1 migrations apply readwise-production --remote",
     "db:studio": "drizzle-kit studio",
     "db:seed": "bun run src/db/seed.ts",
     "db:seed:demo": "bun run src/db/demo-seed.ts",

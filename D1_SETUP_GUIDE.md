@@ -20,10 +20,10 @@ Current placeholder IDs in [`wrangler.toml`](wrangler.toml):
 
 | Resource | Purpose | Development | Production | Cost |
 |----------|---------|-------------|------------|------|
-| **D1 Database** | User data, content metadata, progress tracking | `readera-dev` | `readera-production` | $5-50/month |
-| **R2 Storage** | File storage for EPUB/PDF uploads | `readera-content-dev` | `readera-content` | $0.015/GB/month |
-| **KV Namespace** | Caching, user sessions, configuration | `readera-cache-dev` | `readera-cache` | $0.50/million reads |
-| **Queues** | Background file processing | `readera-jobs` | `readera-jobs-prod` | $0.50/million operations |
+| **D1 Database** | User data, content metadata, progress tracking | `readwise-dev` | `readwise-production` | $5-50/month |
+| **R2 Storage** | File storage for EPUB/PDF uploads | `readwise-content-dev` | `readwise-content` | $0.015/GB/month |
+| **KV Namespace** | Caching, user sessions, configuration | `readwise-cache-dev` | `readwise-cache` | $0.50/million reads |
+| **Queues** | Background file processing | `readwise-jobs` | `readwise-jobs-prod` | $0.50/million operations |
 
 ### Environment Variables & Secrets
 
@@ -38,7 +38,7 @@ FRONTEND_URL=http://localhost:3000
 # Cloudflare Resources
 CLOUDFLARE_ACCOUNT_ID=your-account-id
 CLOUDFLARE_D1_DATABASE_ID=your-database-id
-CLOUDFLARE_R2_BUCKET=readera-content-dev
+CLOUDFLARE_R2_BUCKET=readwise-content-dev
 ```
 
 #### Secrets (Set via `wrangler secret put`)
@@ -147,13 +147,13 @@ BCRYPT_ROUNDS=12
 # Cloudflare R2 (File Storage)
 CLOUDFLARE_R2_ACCESS_KEY_ID=your-access-key
 CLOUDFLARE_R2_SECRET_ACCESS_KEY=your-secret-key
-CLOUDFLARE_R2_BUCKET=readera-content-dev
+CLOUDFLARE_R2_BUCKET=readwise-content-dev
 CLOUDFLARE_R2_ACCOUNT_ID=your-account-id
 
 # Email (Optional)
 EMAIL_PROVIDER=resend
 EMAIL_API_KEY=your-resend-api-key
-EMAIL_FROM=noreply@readera.com
+EMAIL_FROM=noreply@readwise.com
 
 # Logging
 LOG_LEVEL=debug
@@ -386,10 +386,10 @@ app.post('/upload', async (c: any) => {
 #### Create D1 Database
 ```bash
 # Create development database
-wrangler d1 create readera-dev
+wrangler d1 create readwise-dev
 
 # Create production database
-wrangler d1 create readera-production
+wrangler d1 create readwise-production
 ```
 
 #### Apply Migrations
@@ -404,7 +404,7 @@ bun run db:migrate:prod
 #### Verify D1 Setup
 ```bash
 # Test database connection
-wrangler d1 execute readera-dev --command "SELECT sqlite_version();"
+wrangler d1 execute readwise-dev --command "SELECT sqlite_version();"
 ```
 
 ### 2. R2 Storage Setup
@@ -412,16 +412,16 @@ wrangler d1 execute readera-dev --command "SELECT sqlite_version();"
 #### Create R2 Bucket
 ```bash
 # Create development bucket
-wrangler r2 bucket create readera-content-dev
+wrangler r2 bucket create readwise-content-dev
 
 # Create production bucket
-wrangler r2 bucket create readera-content
+wrangler r2 bucket create readwise-content
 ```
 
 #### Set up CORS for R2
 ```bash
 # Configure CORS for file uploads
-wrangler r2 bucket configure readera-content-dev \
+wrangler r2 bucket configure readwise-content-dev \
   --allowed-headers="*" \
   --allowed-methods="GET,PUT,DELETE,HEAD" \
   --allowed-origin="http://localhost:3000" \
@@ -433,10 +433,10 @@ wrangler r2 bucket configure readera-content-dev \
 #### Create KV Namespace
 ```bash
 # Create development namespace
-wrangler kv:namespace create "READERA_CACHE_DEV"
+wrangler kv:namespace create "READWISE_CACHE_DEV"
 
 # Create production namespace
-wrangler kv:namespace create "READERA_CACHE_PROD"
+wrangler kv:namespace create "READWISE_CACHE_PROD"
 ```
 
 #### Update wrangler.toml with real IDs
@@ -444,7 +444,7 @@ After creating the namespace, Wrangler will output the binding and ID. Update yo
 
 ```toml
 [[env.development.kv_namespaces]]
-binding = "READERA_CACHE_DEV"
+binding = "READWISE_CACHE_DEV"
 id = "actual-development-namespace-id"
 preview_id = "actual-development-namespace-id"
 ```
@@ -454,10 +454,10 @@ preview_id = "actual-development-namespace-id"
 #### Create Queues
 ```bash
 # Create development queue
-wrangler queues create readera-jobs
+wrangler queues create readwise-jobs
 
 # Create production queue
-wrangler queues create readera-jobs-prod
+wrangler queues create readwise-jobs-prod
 ```
 
 #### Configure Queue Consumers
@@ -465,10 +465,10 @@ Update your `wrangler.toml` to add queue consumers:
 
 ```toml
 [[env.development.queues.consumers]]
-queue = "readera-jobs"
+queue = "readwise-jobs"
 max_batch_size = 10
 max_batch_timeout = 30
-dead_letter_queue = "readera-jobs-dlq"
+dead_letter_queue = "readwise-jobs-dlq"
 ```
 
 ### 5. Environment Variables & Secrets
@@ -478,7 +478,7 @@ dead_letter_queue = "readera-jobs-dlq"
 # Development environment variables
 wrangler vars set ENVIRONMENT --env development --value development
 wrangler vars set FRONTEND_URL --env development --value "http://localhost:3000"
-wrangler vars set CLOUDFLARE_R2_BUCKET --env development --value "readera-content-dev"
+wrangler vars set CLOUDFLARE_R2_BUCKET --env development --value "readwise-content-dev"
 ```
 
 #### Set Secrets (Never commit these to version control!)
@@ -544,7 +544,7 @@ Replace these placeholders with real IDs:
 # Development Environment
 [[env.development.d1_databases]]
 binding = "DB"
-database_name = "readera-dev"
+database_name = "readwise-dev"
 database_id = "YOUR-DEV-D1-DATABASE-ID-HERE"  # ← Replace this
 
 [[env.development.kv_namespaces]]
@@ -554,16 +554,16 @@ preview_id = "YOUR-DEV-KV-NAMESPACE-ID-HERE"  # ← Replace this
 
 [[env.development.r2_buckets]]
 binding = "R2"
-bucket_name = "readera-content-dev"
+bucket_name = "readwise-content-dev"
 
 [[env.development.queues.producers]]
 binding = "QUEUE"
-queue = "readera-jobs"
+queue = "readwise-jobs"
 
 # Production Environment
 [[env.production.d1_databases]]
 binding = "DB"
-database_name = "readera-production"
+database_name = "readwise-production"
 database_id = "YOUR-PROD-D1-DATABASE-ID-HERE"  # ← Replace this
 
 [[env.production.kv_namespaces]]
@@ -607,8 +607,8 @@ Ensure your `package.json` includes:
   "scripts": {
     "verify:d1": "bun run scripts/verify-d1-setup.ts",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "wrangler d1 migrations apply readera-dev --local",
-    "db:migrate:prod": "wrangler d1 migrations apply readera-production --remote"
+    "db:migrate": "wrangler d1 migrations apply readwise-dev --local",
+    "db:migrate:prod": "wrangler d1 migrations apply readwise-production --remote"
   }
 }
 ```
@@ -742,7 +742,7 @@ If migrations fail:
 wrangler r2 bucket list
 
 # Check CORS configuration
-wrangler r2 bucket get-cors readera-content-dev
+wrangler r2 bucket get-cors readwise-content-dev
 
 # Test R2 access
 wrangler dev --env development
@@ -766,7 +766,7 @@ wrangler kv:key get --binding KV test-key --env development
 wrangler queues list
 
 # Check queue configuration
-wrangler queues get-config readera-jobs
+wrangler queues get-config readwise-jobs
 
 # Test queue connection
 wrangler dev --env development

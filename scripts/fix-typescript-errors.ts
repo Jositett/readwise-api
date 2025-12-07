@@ -5,10 +5,10 @@ import { join } from 'path'
 
 /**
  * TypeScript Error Fixer Script
- * This script fixes all identified TypeScript compilation errors in the readera-api project
+ * This script fixes all identified TypeScript compilation errors in the readwise-api project
  */
 
-const projectRoot = join(process.cwd(), 'readera-api')
+const projectRoot = join(process.cwd(), 'readwise-api')
 
 function fixFile(filePath: string, transformations: Array<(content: string) => string>): boolean {
   const fullPath = join(projectRoot, filePath)

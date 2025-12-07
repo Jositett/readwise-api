@@ -106,9 +106,9 @@ preferences: {
 
 ## Files Modified
 
-1. **readera-api/migrations/0000_robust_maria_hill.sql** - Updated all table definitions to match schema.ts
-2. **readera-api/src/db/demo-seed.ts** - Fixed JSON escaping issues by removing JSON.stringify() calls
-3. **readera-api/test-seed-fix.js** - Created test script to verify fixes
+1. **readwise-api/migrations/0000_robust_maria_hill.sql** - Updated all table definitions to match schema.ts
+2. **readwise-api/src/db/demo-seed.ts** - Fixed JSON escaping issues by removing JSON.stringify() calls
+3. **readwise-api/test-seed-fix.js** - Created test script to verify fixes
 
 ## Verification Steps
 
@@ -116,7 +116,7 @@ To verify that the fixes work correctly:
 
 1. **Run the test script:**
    ```bash
-   cd readera-api
+   cd readwise-api
    node test-seed-fix.js
    ```
 
@@ -127,7 +127,7 @@ To verify that the fixes work correctly:
 
 3. **Run the demo seed:**
    ```bash
-   cd readera-api
+   cd readwise-api
    bun run src/db/demo-seed.ts
    ```
 

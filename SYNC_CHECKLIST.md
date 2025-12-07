@@ -7,7 +7,7 @@
 
 ## Overview
 
-This checklist tracks the synchronization status between the ReadEra backend API (readera-api) and frontend API calls (readera-web). It provides a comprehensive view of implemented, missing, and mismatched endpoints to ensure complete frontend-backend alignment.
+This checklist tracks the synchronization status between the ReadWise backend API (readwise-api) and frontend API calls (readwise-web). It provides a comprehensive view of implemented, missing, and mismatched endpoints to ensure complete frontend-backend alignment.
 
 ## Legend
 
@@ -44,7 +44,7 @@ This checklist tracks the synchronization status between the ReadEra backend API
 1. **Path Mismatch - Reading History**
    - **Issue:** Frontend uses `{userId}` template instead of `:userId` parameter
    - **Impact:** Reading history functionality broken
-   - **Fix Required:** Update frontend API call in `readera-web/src/lib/api-client.ts:362`
+   - **Fix Required:** Update frontend API call in `readwise-web/src/lib/api-client.ts:362`
 
 2. **Missing Backend Endpoints**
    - **Issue:** `/api/v1/blogs/featured` endpoint called by frontend but not implemented
@@ -165,7 +165,7 @@ This checklist tracks the synchronization status between the ReadEra backend API
 
 ---
 
-**Document Version:** 1.0  
-**Last Updated:** December 4, 2025  
-**Next Review:** December 11, 2025  
-**Maintained By:** ReadEra API Team
+**Document Version:** 1.0
+**Last Updated:** December 4, 2025
+**Next Review:** December 11, 2025
+**Maintained By:** ReadWise API Team

@@ -12,7 +12,7 @@ This document summarizes the fixes applied to resolve the test failures identifi
 **Root Cause**: The mock data in `test/setup.ts` was storing dates as strings, but the test comparison logic expected Date objects for proper comparison.
 
 **Solution Applied**:
-- **File Modified**: `readera-api/test/setup.ts`
+- **File Modified**: `readwise-api/test/setup.ts`
 - **Changes Made**:
   1. Updated mock data to use proper Date objects with full ISO 8601 format:
      ```typescript
@@ -43,8 +43,8 @@ This document summarizes the fixes applied to resolve the test failures identifi
 
 **Solution Applied**:
 - **Files Modified**: 
-  - `readera-api/src/middleware/cors.ts`
-  - `readera-api/src/middleware/rate-limit.ts`
+  - `readwise-api/src/middleware/cors.ts`
+  - `readwise-api/src/middleware/rate-limit.ts`
 
 - **Changes Made**:
   1. **In cors.ts**: Added export for middleware function:
@@ -68,10 +68,10 @@ This document summarizes the fixes applied to resolve the test failures identifi
 
 **Solution Applied**:
 - **Files Modified**:
-  - `readera-api/test/auth-api.test.ts`
-  - `readera-api/test/bookmarks-api.test.ts`
-  - `readera-api/test/chapters-api.test.ts`
-  - `readera-api/test/content-api.test.ts`
+  - `readwise-api/test/auth-api.test.ts`
+  - `readwise-api/test/bookmarks-api.test.ts`
+  - `readwise-api/test/chapters-api.test.ts`
+  - `readwise-api/test/content-api.test.ts`
 
 - **Changes Made**:
   1. **In all test files**: Updated the mock context setup to preserve the working mockDb structure:
@@ -110,28 +110,28 @@ The auth API tests show mixed results with some remaining issues:
 ## Files Modified
 
 ### Core Setup Files
-1. **`readera-api/test/setup.ts`**
+1. **`readwise-api/test/setup.ts`**
    - Enhanced date handling in mock data
    - Improved date comparison logic in `evaluateCondition` function
 
 ### Middleware Files
-2. **`readera-api/src/middleware/cors.ts`**
+2. **`readwise-api/src/middleware/cors.ts`**
    - Added `corsMiddleware` export
 
-3. **`readera-api/src/middleware/rate-limit.ts`**
+3. **`readwise-api/src/middleware/rate-limit.ts`**
    - Added `rateLimitMiddleware` export
 
 ### Test Files
-4. **`readera-api/test/auth-api.test.ts`**
+4. **`readwise-api/test/auth-api.test.ts`**
    - Updated mock context to preserve working mockDb structure
 
-5. **`readera-api/test/bookmarks-api.test.ts`**
+5. **`readwise-api/test/bookmarks-api.test.ts`**
    - Updated mock context to preserve working mockDb structure
 
-6. **`readera-api/test/chapters-api.test.ts`**
+6. **`readwise-api/test/chapters-api.test.ts`**
    - Updated mock context to preserve working mockDb structure
 
-7. **`readera-api/test/content-api.test.ts`**
+7. **`readwise-api/test/content-api.test.ts`**
    - Updated mock context to preserve working mockDb structure
 
 ## Verification

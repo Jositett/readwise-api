@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document summarizes the migration of the `readera-api` codebase from using `db.schema` patterns to the correct Drizzle ORM D1 adapter patterns. The migration was necessary because the D1 adapter does not expose a `schema` property like some other database drivers.
+This document summarizes the migration of the `readwise-api` codebase from using `db.schema` patterns to the correct Drizzle ORM D1 adapter patterns. The migration was necessary because the D1 adapter does not expose a `schema` property like some other database drivers.
 
 ## Issues Identified and Fixed
 

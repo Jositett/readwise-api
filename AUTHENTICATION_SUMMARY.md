@@ -109,7 +109,7 @@ This document provides a comprehensive summary of the authentication middleware 
 
 ## Files Modified
 
-### 1. `readera-api/src/middleware/auth.ts` ✅
+### 1. `readwise-api/src/middleware/auth.ts` ✅
 - **Status:** Completely rewritten with enhanced security
 - **Improvements:**
   - Configurable authentication options
@@ -119,7 +119,7 @@ This document provides a comprehensive summary of the authentication middleware 
   - Comprehensive error handling
   - Role-based access control
 
-### 2. `readera-api/src/routes/auth.ts` ✅
+### 2. `readwise-api/src/routes/auth.ts` ✅
 - **Status:** Updated to use new authentication middleware
 - **Improvements:**
   - Proper authentication for protected endpoints
@@ -128,8 +128,8 @@ This document provides a comprehensive summary of the authentication middleware 
   - Enhanced security validation
 
 ### 3. Documentation Files Created ✅
-- **`readera-api/AUTHENTICATION_IMPROVEMENTS.md`** - Comprehensive improvement guide
-- **`readera-api/AUTHENTICATION_SUMMARY.md`** - This summary document
+- **`readwise-api/AUTHENTICATION_IMPROVEMENTS.md`** - Comprehensive improvement guide
+- **`readwise-api/AUTHENTICATION_SUMMARY.md`** - This summary document
 
 ## Security Benefits Achieved
 

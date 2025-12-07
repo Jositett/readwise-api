@@ -48,7 +48,7 @@ async function testSeedFixes() {
     const demoUserData = {
       id: 'demo-user-001',
       username: 'reader_demo',
-      email: 'reader@readera-demo.com',
+      email: 'reader@readwise-demo.com',
       displayName: 'Sarah Reader',
       role: 'user',
       tier: 'premium',

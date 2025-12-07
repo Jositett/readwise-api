@@ -13,8 +13,8 @@ export class EmailService {
 
   constructor() {
     this.resendApiKey = process.env.RESEND_API_KEY || ''
-    this.fromEmail = process.env.FROM_EMAIL || 'noreply@readera.com'
-    this.fromName = process.env.FROM_NAME || 'Readera'
+    this.fromEmail = process.env.FROM_EMAIL || 'noreply@readwise.com'
+    this.fromName = process.env.FROM_NAME || 'ReadWise'
   }
 
   private async sendEmail(to: string, template: EmailTemplate): Promise<void> {

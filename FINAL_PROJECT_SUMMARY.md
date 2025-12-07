@@ -648,7 +648,7 @@ The Readera Cloudflare API is no longer just a technical platform—it's a **str
 ## 📞 Contact Information
 
 **Project Lead:** Kilo Code  
-**Email:** kilo.code@readera.com  
+**Email:** kilo.code@readwise.com  
 **Phone:** [Available on request]  
 **Project Duration:** September 2025 - December 2025  
 **Next Review Meeting:** March 2026  
@@ -657,7 +657,7 @@ The Readera Cloudflare API is no longer just a technical platform—it's a **str
 
 All project documentation is available in the following locations:
 
-- **Primary Location:** `readera-api/` directory
+- **Primary Location:** `readwise-api/` directory
 - **Documentation Index:** [README.md](README.md)
 - **Complete Documentation List:** Above in [Documentation Package Contents](#documentation-package-contents)
 
@@ -701,7 +701,7 @@ For ongoing support and maintenance:
 
 The complete project archive includes:
 
-- **Source Code:** `readera-api/` directory
+- **Source Code:** `readwise-api/` directory
 - **Documentation:** All documentation files listed above
 - **Test Results:** Comprehensive test reports and metrics
 - **Project Artifacts:** Design documents, plans, and specifications

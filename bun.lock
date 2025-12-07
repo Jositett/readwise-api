@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "readera-api",
+      "name": "readwise-api",
       "dependencies": {
         "date-fns": "^4.1.0",
         "drizzle-orm": "^0.44.7",

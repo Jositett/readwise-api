@@ -165,7 +165,7 @@ constructor(db: Database) {
 ```typescript
 constructor() {
   this.resendApiKey = process.env.RESEND_API_KEY || ''
-  this.fromEmail = process.env.FROM_EMAIL || 'noreply@readera.com'
+  this.fromEmail = process.env.FROM_EMAIL || 'noreply@readwise.com'
   this.fromName = process.env.FROM_NAME || 'Readera'
 }
 ```

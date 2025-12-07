@@ -33,7 +33,7 @@ FRONTEND_URL=http://localhost:8080
 JWT_SECRET=devsecret123
 JWT_REFRESH_SECRET=devrefresh123
 DATABASE_ID=33d08267-79f6-4d26-8256-8ac712fe007c
-DATABASE_NAME=readera-dev
+DATABASE_NAME=readwise-dev
 ```
 
 ### 3. Start the API Server
@@ -51,9 +51,9 @@ After running `bun run setup:db`, you'll have these demo accounts:
 
 | Email | Password | Role | Description |
 |-------|----------|------|-------------|
-| admin@readera-demo.com | demo123 | admin | Full access with extensive library |
-| reader@readera-demo.com | demo123 | user | Standard user with personal library |
-| newbie@readera-demo.com | demo123 | user | New user with minimal data |
+| admin@readwise-demo.com | demo123 | admin | Full access with extensive library |
+| reader@readwise-demo.com | demo123 | user | Standard user with personal library |
+| newbie@readwise-demo.com | demo123 | user | New user with minimal data |
 
 ## CORS Configuration
 
@@ -110,7 +110,7 @@ If you still see CORS issues:
    ```toml
    [[d1_databases]]
    binding = "DB"
-   database_name = "readera-dev"
+   database_name = "readwise-dev"
    database_id = "33d08267-79f6-4d26-8256-8ac712fe007c"
    ```
 
@@ -137,7 +137,7 @@ curl -X POST http://localhost:8787/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -H "Origin: http://localhost:8080" \
   -d '{
-    "email": "reader@readera-demo.com",
+    "email": "reader@readwise-demo.com",
     "password": "demo123"
   }'
 ```
@@ -150,7 +150,7 @@ Expected response:
   "data": {
     "user": {
       "id": "...",
-      "email": "reader@readera-demo.com",
+      "email": "reader@readwise-demo.com",
       "displayName": "Sarah Reader",
       "role": "user"
     },

@@ -57,7 +57,7 @@ async function seedUsers(db: Database) {
   const admin = await db.insert(schema.users).values({
     id: crypto.randomUUID(),
     username: 'admin',
-    email: 'admin@readera.com',
+    email: 'admin@readwise.com',
     passwordHash: adminPassword.hash,
     displayName: 'Administrator',
     role: 'user',

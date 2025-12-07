@@ -21,7 +21,7 @@ This API is now unified to use **Cloudflare Workers + D1 SQLite** throughout the
 ### File Structure
 
 ```
-readera-api/
+readwise-api/
 ├── src/db/
 │   ├── index.ts          # D1 connection setup
 │   ├── schema.ts         # SQLite schema definitions
@@ -80,12 +80,12 @@ export const users = sqliteTable('users', {
 # D1 Database
 [[env.development.d1_databases]]
 binding = "DB"
-database_name = "readera-dev"
+database_name = "readwise-dev"
 database_id = "your-dev-database-id"
 
 [[env.production.d1_databases]]
 binding = "DB"
-database_name = "readera-production"
+database_name = "readwise-production"
 database_id = "your-prod-database-id"
 ```
 
@@ -107,7 +107,7 @@ bun install
 wrangler login
 
 # Create D1 database
-wrangler d1 create readera-dev
+wrangler d1 create readwise-dev
 ```
 
 ### Local Development
@@ -132,10 +132,10 @@ bun run drizzle-kit generate
 
 ```bash
 # Local development
-wrangler d1 migrations apply readera-dev --local
+wrangler d1 migrations apply readwise-dev --local
 
 # Production
-wrangler d1 migrations apply readera-production
+wrangler d1 migrations apply readwise-production
 ```
 
 #### Seed Database
@@ -205,7 +205,7 @@ pg_dump --data-only --inserts your_db > data.sql
 ### 3. Import to D1
 
 ```bash
-wrangler d1 execute readera-dev --local --file=./data.sql
+wrangler d1 execute readwise-dev --local --file=./data.sql
 ```
 
 ## 🧪 Testing
@@ -316,10 +316,10 @@ curl https://your-worker.workers.dev/health
 
 ```bash
 # Check D1 status
-wrangler d1 info readera-dev
+wrangler d1 info readwise-dev
 
 # Execute SQL query
-wrangler d1 execute readera-dev --command="SELECT * FROM users LIMIT 5"
+wrangler d1 execute readwise-dev --command="SELECT * FROM users LIMIT 5"
 
 # Check logs
 wrangler tail

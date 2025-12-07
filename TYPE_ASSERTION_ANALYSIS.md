@@ -7,7 +7,7 @@ This document provides a comprehensive analysis of all `as any` type assertions 
 
 ### Total Instances Found: 16
 
-The search across all TypeScript files in `readera-api/src/` revealed 16 instances of `as any` type assertions that can be improved:
+The search across all TypeScript files in `readwise-api/src/` revealed 16 instances of `as any` type assertions that can be improved:
 
 ## Detailed Analysis by File
 

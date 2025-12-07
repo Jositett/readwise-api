@@ -43,19 +43,19 @@ app.post('/demo', async (c: Context) => {
       data: {
         accounts: [
           {
-            email: 'admin@readera-demo.com',
+            email: 'admin@readwise-demo.com',
             password: 'demo123',
             role: 'admin',
             description: 'Full access admin account with extensive reading history'
           },
           {
-            email: 'reader@readera-demo.com',
+            email: 'reader@readwise-demo.com',
             password: 'demo123',
             role: 'premium user',
             description: 'Regular user with personal library and reading progress'
           },
           {
-            email: 'newbie@readera-demo.com',
+            email: 'newbie@readwise-demo.com',
             password: 'demo123',
             role: 'free user',
             description: 'New user with minimal data, recently registered'

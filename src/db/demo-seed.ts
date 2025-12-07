@@ -7,7 +7,7 @@ import type { D1Database } from '@cloudflare/workers-types'
 
 /**
  * Demo seed script for creating test accounts with realistic data
- * This creates specific demo users for testing the readera-web application
+ * This creates specific demo users for testing the readwise-web application
  */
 async function seedDemoData(db: Database) {
   console.log('Starting demo data seed...')
@@ -71,7 +71,7 @@ async function createDemoUsers(db: Database) {
   const admin = await db.insert(schema.users).values({
     id: 'demo-admin-001',
     username: 'admin_demo',
-    email: 'admin@readera-demo.com',
+    email: 'admin@readwise-demo.com',
     passwordHash: adminPassword.hash,
     displayName: 'Alex Administrator',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=admin',
@@ -117,7 +117,7 @@ async function createDemoUsers(db: Database) {
   const regular = await db.insert(schema.users).values({
     id: 'demo-user-001',
     username: 'reader_demo',
-    email: 'reader@readera-demo.com',
+    email: 'reader@readwise-demo.com',
     passwordHash: regularPassword.hash,
     displayName: 'Sarah Reader',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=sarah',
@@ -163,7 +163,7 @@ async function createDemoUsers(db: Database) {
   const newUser = await db.insert(schema.users).values({
     id: 'demo-new-001',
     username: 'newbie_demo',
-    email: 'newbie@readera-demo.com',
+    email: 'newbie@readwise-demo.com',
     passwordHash: newUserPassword.hash,
     displayName: 'Jordan Newbie',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=jordan',

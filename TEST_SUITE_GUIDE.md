@@ -417,7 +417,7 @@ describe('Content Management', () => {
 
 ### Basic Test Run
 ```bash
-cd readera-api
+cd readwise-api
 npm test
 ```
 

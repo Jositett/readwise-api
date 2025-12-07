@@ -32,8 +32,8 @@ export class JWTService {
     console.log('DEBUG: JWTService(env) called - checking environment variables')
     const jwtSecret = env.JWT_SECRET
     const jwtRefreshSecret = env.JWT_REFRESH_SECRET
-    const jwtIssuer = env.JWT_ISSUER || 'readera-api'
-    const jwtAudience = env.JWT_AUDIENCE || 'readera-app'
+    const jwtIssuer = env.JWT_ISSUER || 'readwise-api'
+    const jwtAudience = env.JWT_AUDIENCE || 'readwise-app'
 
     console.log('DEBUG: JWT secrets check - JWT_SECRET:', !!jwtSecret, 'JWT_REFRESH_SECRET:', !!jwtRefreshSecret)
 

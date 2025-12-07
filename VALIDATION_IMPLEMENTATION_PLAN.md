@@ -8,7 +8,7 @@ This document outlines the comprehensive input validation implementation for the
 
 ### Existing Infrastructure
 
-- **Validation Middleware**: [`validation.ts`](readera-api/src/middleware/validation.ts:1) provides comprehensive middleware functions:
+- **Validation Middleware**: [`validation.ts`](readwise-api/src/middleware/validation.ts:1) provides comprehensive middleware functions:
   - `validateBody(schema)` - Validates request body against Zod schema
   - `validateQuery(schema)` - Validates query parameters
   - `validateParams(schema)` - Validates route parameters
@@ -18,7 +18,7 @@ This document outlines the comprehensive input validation implementation for the
   - `sanitizeInput()` - Sanitizes input data
   - `validateRateLimit(options)` - Implements rate limiting
 
-- **Validators**: [`validators.ts`](readera-api/src/lib/validators.ts:1) contains extensive Zod schemas for all entities:
+- **Validators**: [`validators.ts`](readwise-api/src/lib/validators.ts:1) contains extensive Zod schemas for all entities:
   - Authentication schemas (register, login, password reset, etc.)
   - Content schemas (create, update, search)
   - Chapter schemas (create, update)
@@ -227,15 +227,15 @@ This document outlines the comprehensive input validation implementation for the
 
 ## Files to be Modified
 
-1. `readera-api/src/routes/auth.ts` - Authentication endpoints
-2. `readera-api/src/routes/users.ts` - User management endpoints
-3. `readera-api/src/routes/content.ts` - Content management endpoints
-4. `readera-api/src/routes/chapters.ts` - Chapter management endpoints
-5. `readera-api/src/routes/progress.ts` - Progress tracking endpoints
-6. `readera-api/src/routes/bookmarks.ts` - Bookmark management endpoints
-7. `readera-api/src/routes/highlights.ts` - Highlight management endpoints
-8. `readera-api/src/routes/search.ts` - Search endpoints
-9. `readera-api/src/routes/admin.ts` - Admin endpoints
+1. `readwise-api/src/routes/auth.ts` - Authentication endpoints
+2. `readwise-api/src/routes/users.ts` - User management endpoints
+3. `readwise-api/src/routes/content.ts` - Content management endpoints
+4. `readwise-api/src/routes/chapters.ts` - Chapter management endpoints
+5. `readwise-api/src/routes/progress.ts` - Progress tracking endpoints
+6. `readwise-api/src/routes/bookmarks.ts` - Bookmark management endpoints
+7. `readwise-api/src/routes/highlights.ts` - Highlight management endpoints
+8. `readwise-api/src/routes/search.ts` - Search endpoints
+9. `readwise-api/src/routes/admin.ts` - Admin endpoints
 
 ## Timeline
 

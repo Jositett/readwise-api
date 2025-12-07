@@ -506,7 +506,7 @@ The Readera Cloudflare API is no longer just a technical platform—it's a **str
 ## 📞 Contact Information
 
 **Project Lead:** Kilo Code  
-**Email:** kilo.code@readera.com  
+**Email:** kilo.code@readwise.com  
 **Phone:** [Available on request]  
 **Next Review Meeting:** March 2026
 

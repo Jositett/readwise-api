@@ -7,18 +7,18 @@ All Cloudflare resources have been successfully created and configured for the R
 ## 📋 Created Resources
 
 ### Development Environment
-- **D1 Database**: `readera-dev`
+- **D1 Database**: `readwise-dev`
   - ID: `33d08267-79f6-4d26-8256-8ac712fe007c`
   - Status: ✅ Created and configured
-- **KV Namespace**: `READERA_CACHE_DEV`
+- **KV Namespace**: `READWISE_CACHE_DEV`
   - ID: `d4207a6444e94359b15fef06381c8dae`
   - Status: ✅ Created and configured
 
 ### Production Environment
-- **D1 Database**: `readera-production`
+- **D1 Database**: `readwise-production`
   - ID: `8d2538b1-4ffb-4608-ad64-8082948e858e`
   - Status: ✅ Created and configured
-- **KV Namespace**: `READERA_CACHE_PROD`
+- **KV Namespace**: `READWISE_CACHE_PROD`
   - ID: `3ddf5aa224a3479396fe73d8ac27808f`
   - Status: ✅ Created and configured
 
@@ -60,7 +60,7 @@ Binding                      Resource                Mode
 env.KV                       KV Namespace            local
   d4207a6444e94359b15fef06381c8dae
 env.DB                       D1 Database             local
-  readera-dev
+  readwise-dev
 env.ENVIRONMENT              Environment Variable    local        
   "development"
 env.FRONTEND_URL             Environment Variable    local        
@@ -76,21 +76,21 @@ env.FRONTEND_URL             Environment Variable    local
 **Setup Instructions (when paid plan is available):**
 ```bash
 # Create R2 buckets
-wrangler r2 bucket create readera-content-dev
-wrangler r2 bucket create readera-content
+wrangler r2 bucket create readwise-content-dev
+wrangler r2 bucket create readwise-content
 
 # Configure CORS for development
-wrangler r2 bucket configure readera-content-dev \
+wrangler r2 bucket configure readwise-content-dev \
   --allowed-headers="*" \
   --allowed-methods="GET,PUT,DELETE,HEAD,POST" \
   --allowed-origin="http://localhost:3000,http://127.0.0.1:3000" \
   --max-age-secs=86400
 
 # Configure CORS for production
-wrangler r2 bucket configure readera-content \
+wrangler r2 bucket configure readwise-content \
   --allowed-headers="*" \
   --allowed-methods="GET,PUT,DELETE,HEAD,POST" \
-  --allowed-origin="https://readera.com,https://www.readera.com" \
+  --allowed-origin="https://readwise.com,https://www.readwise.com" \
   --max-age-secs=86400
 ```
 
@@ -99,12 +99,12 @@ wrangler r2 bucket configure readera-content \
 # Development R2
 [[env.development.r2_buckets]]
 binding = "R2"
-bucket_name = "readera-content-dev"
+bucket_name = "readwise-content-dev"
 
 # Production R2
 [[env.production.r2_buckets]]
 binding = "R2"
-bucket_name = "readera-content"
+bucket_name = "readwise-content"
 ```
 
 ### Queues
@@ -114,21 +114,21 @@ bucket_name = "readera-content"
 **Setup Instructions (when paid plan is available):**
 ```bash
 # Create queues
-wrangler queues create readera-jobs
-wrangler queues create readera-jobs-prod
-wrangler queues create readera-jobs-dlq
-wrangler queues create readera-jobs-prod-dlq
+wrangler queues create readwise-jobs
+wrangler queues create readwise-jobs-prod
+wrangler queues create readwise-jobs-dlq
+wrangler queues create readwise-jobs-prod-dlq
 
 # Configure queue settings
-wrangler queues update readera-jobs \
+wrangler queues update readwise-jobs \
   --max-batch-size=10 \
   --max-batch-timeout=30 \
-  --dead-letter-queue=readera-jobs-dlq
+  --dead-letter-queue=readwise-jobs-dlq
 
-wrangler queues update readera-jobs-prod \
+wrangler queues update readwise-jobs-prod \
   --max-batch-size=50 \
   --max-batch-timeout=60 \
-  --dead-letter-queue=readera-jobs-prod-dlq
+  --dead-letter-queue=readwise-jobs-prod-dlq
 ```
 
 **Update `wrangler.toml`:**
@@ -136,24 +136,24 @@ wrangler queues update readera-jobs-prod \
 # Development Queues
 [[env.development.queues.producers]]
 binding = "QUEUE"
-queue = "readera-jobs"
+queue = "readwise-jobs"
 
 [[env.development.queues.consumers]]
-queue = "readera-jobs"
+queue = "readwise-jobs"
 max_batch_size = 10
 max_batch_timeout = 30
-dead_letter_queue = "readera-jobs-dlq"
+dead_letter_queue = "readwise-jobs-dlq"
 
 # Production Queues
 [[env.production.queues.producers]]
 binding = "QUEUE"
-queue = "readera-jobs-prod"
+queue = "readwise-jobs-prod"
 
 [[env.production.queues.consumers]]
-queue = "readera-jobs-prod"
+queue = "readwise-jobs-prod"
 max_batch_size = 50
 max_batch_timeout = 60
-dead_letter_queue = "readera-jobs-prod-dlq"
+dead_letter_queue = "readwise-jobs-prod-dlq"
 ```
 
 ## 🗄️ Database Migrations
@@ -165,10 +165,10 @@ dead_letter_queue = "readera-jobs-prod-dlq"
 **To Apply Migrations (when needed):**
 ```bash
 # For development (local)
-wrangler d1 execute readera-dev --local --file drizzle/0000_robust_maria_hill.sql
+wrangler d1 execute readwise-dev --local --file drizzle/0000_robust_maria_hill.sql
 
 # For production (remote)
-wrangler d1 execute readera-production --remote --file drizzle/0000_robust_maria_hill.sql
+wrangler d1 execute readwise-production --remote --file drizzle/0000_robust_maria_hill.sql
 ```
 
 ## 🚀 Deployment Commands
@@ -200,7 +200,7 @@ curl http://127.0.0.1:8787/health
 
 ### Verify D1 Connection
 ```bash
-wrangler d1 execute readera-dev --local --command "SELECT name FROM sqlite_master WHERE type='table';"
+wrangler d1 execute readwise-dev --local --command "SELECT name FROM sqlite_master WHERE type='table';"
 ```
 
 ### Verify KV Access

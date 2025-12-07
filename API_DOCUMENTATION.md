@@ -75,7 +75,7 @@ interface AuthTokens {
 #### Login
 
 ```bash
-curl -X POST https://api.readera.com/api/v1/auth/login \
+curl -X POST https://api.readwise.com/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{
     "email": "user@example.com",
@@ -107,14 +107,14 @@ curl -X POST https://api.readera.com/api/v1/auth/login \
 #### Making Authenticated Requests
 
 ```bash
-curl -X GET https://api.readera.com/api/v1/content \
+curl -X GET https://api.readwise.com/api/v1/content \
   -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 ```
 
 #### Token Refresh
 
 ```bash
-curl -X POST https://api.readera.com/api/v1/auth/refresh \
+curl -X POST https://api.readwise.com/api/v1/auth/refresh \
   -H "Content-Type: application/json" \
   -d '{
     "refreshToken": "def50200a1b2c3d4e5f6..."
@@ -190,7 +190,7 @@ Error messages are designed to prevent information disclosure:
 ```json
 {
   "success": false,
-  "message": "User with email admin@readera.com not found",
+  "message": "User with email admin@readwise.com not found",
   "error": "Error: Cannot read property 'password' of undefined at /app/src/services/auth-service.ts:45:23"
 }
 ```
@@ -262,7 +262,7 @@ When rate limit is exceeded:
 #### Checking Rate Limit Status
 
 ```bash
-curl -I https://api.readera.com/api/v1/content
+curl -I https://api.readwise.com/api/v1/content
 ```
 
 **Response Headers:**
@@ -2141,14 +2141,14 @@ This section guides you through migrating from the previous API version to the e
 #### Before (v1.0)
 ```bash
 # Used X-User-Id header (INSECURE)
-curl -X GET https://api.readera.com/api/v1/content \
+curl -X GET https://api.readwise.com/api/v1/content \
   -H "X-User-Id: user-123"
 ```
 
 #### After (v2.0)
 ```bash
 # Use Authorization header with JWT (SECURE)
-curl -X GET https://api.readera.com/api/v1/content \
+curl -X GET https://api.readwise.com/api/v1/content \
   -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 ```
 
@@ -2278,19 +2278,19 @@ const validatedData = z.object({
 #### 1. **Authentication Testing**
 ```bash
 # Test login
-curl -X POST https://api.readera.com/api/v1/auth/login \
+curl -X POST https://api.readwise.com/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"test@example.com","password":"password123"}'
 
 # Test authenticated request
-curl -X GET https://api.readera.com/api/v1/content \
+curl -X GET https://api.readwise.com/api/v1/content \
   -H "Authorization: Bearer <token>"
 ```
 
 #### 2. **Error Handling Testing**
 ```bash
 # Test validation error
-curl -X POST https://api.readera.com/api/v1/auth/register \
+curl -X POST https://api.readwise.com/api/v1/auth/register \
   -H "Content-Type: application/json" \
   -d '{"email":"invalid-email","password":"123"}'
 ```
@@ -2299,7 +2299,7 @@ curl -X POST https://api.readera.com/api/v1/auth/register \
 ```bash
 # Make rapid requests to test rate limiting
 for i in {1..20}; do
-  curl -I https://api.readera.com/api/v1/content
+  curl -I https://api.readwise.com/api/v1/content
 done
 ```
 
@@ -2496,9 +2496,9 @@ done
 For API support and questions:
 
 - **Documentation:** [API Documentation](./API_DOCUMENTATION.md)
-- **Issues:** [GitHub Issues](https://github.com/yourusername/readera-api/issues)
-- **Email:** support@readera.com
-- **Community:** [Discord Community](https://discord.gg/readera)
+- **Issues:** [GitHub Issues](https://github.com/yourusername/readwise-api/issues)
+- **Email:** support@readwise.com
+- **Community:** [Discord Community](https://discord.gg/readwise)
 
 ## Changelog
 
