@@ -1,0 +1,68 @@
+name = "readera-api"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database (default environment for local development)
+[[d1_databases]]
+binding = "DB"
+database_name = "readera-dev"
+database_id = "33d08267-79f6-4d26-8256-8ac712fe007c"
+migrations_dir = "./src/db/migrations"
+
+# Development
+[env.development]
+workers_dev = true
+
+# D1 Database (development environment)
+[[env.development.d1_databases]]
+binding = "DB"
+database_name = "readera-dev"
+database_id = "33d08267-79f6-4d26-8256-8ac712fe007c"
+migrations_dir = "./src/db/migrations"
+
+# KV Namespace
+[[env.development.kv_namespaces]]
+binding = "KV"
+id = "d4207a6444e94359b15fef06381c8dae"
+preview_id = "d4207a6444e94359b15fef06381c8dae" # For local wrangler dev
+
+# Cron Triggers for background processing
+[[env.development.cron_triggers]]
+# Process jobs every 30 seconds
+pattern = "*/30 * * * *"
+
+# Variables
+[env.development.vars]
+ENVIRONMENT = "development"
+FRONTEND_URL = "http://localhost:8080"
+JWT_SECRET = "devsecret123"
+JWT_REFRESH_SECRET = "devrefresh123"
+# Note: These should be set as secrets using: wrangler secret put JWT_SECRET for production
+
+# Production
+[env.production]
+route = { pattern = "api.readera.com/*", zone_name = "readera.com" }
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "readera-production"
+database_id = "8d2538b1-4ffb-4608-ad64-8082948e858e"
+
+[[env.production.kv_namespaces]]
+binding = "KV"
+id = "3ddf5aa224a3479396fe73d8ac27808f"
+
+# Cron Triggers for background processing
+[[env.production.cron_triggers]]
+# Process jobs every 5 minutes
+pattern = "*/5 * * * *"
+
+[env.production.vars]
+ENVIRONMENT = "production"
+FRONTEND_URL = "https://readera.com"
+
+# Secrets (set via wrangler secret put)
+# JWT_SECRET
+# JWT_REFRESH_SECRET
+# RESEND_API_KEY
