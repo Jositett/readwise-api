@@ -1,6 +1,6 @@
 {
   "name": "readwise-api",
-  "module": "index.ts",
+  "main": "src/index.ts",
   "type": "module",
   "private": true,
   "peerDependencies": {
@@ -35,7 +35,7 @@
     "drizzle-orm": "^0.44.7",
     "hono": "^4.10.7",
     "jose": "^6.1.2",
-    "zod": "^4.1.13",
+    "zod": "^3.25.76",
     "resend": "^3.2.0"
   },
   "devDependencies": {

@@ -1,0 +1,5 @@
+$ bun test
+bun test v1.3.4 (5eb2145b)
+
+test\admin-api.test.ts:
+DEBUG: Setting up comprehensive mock database...
