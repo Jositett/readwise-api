@@ -12,7 +12,7 @@
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
-    "noEmit": true,
+    "composite": true,
 
     // Type definitions for Cloudflare Workers
     // Include Cloudflare Workers types and Node.js types for compatibility
