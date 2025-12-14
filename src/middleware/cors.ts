@@ -84,7 +84,7 @@ function getOrigin(requestOrigin: string | undefined, originConfig: string | str
 
 // Predefined CORS configurations
 export const defaultCORS = cors({
-  origin: 'http://localhost:8080',
+  origin: process.env.FRONTEND_URL || 'http://localhost:8080',
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-User-Id', 'X-Session-Id'],
   credentials: true
@@ -114,10 +114,10 @@ export const uploadCORS = cors({
 })
 
 export const developmentCORS = cors({
-  origin: '*',
+  origin: process.env.FRONTEND_URL || 'http://localhost:8080',
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['*'],
-  credentials: false
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-User-Id', 'X-Session-Id'],
+  credentials: true
 })
 
 // Dynamic CORS based on environment

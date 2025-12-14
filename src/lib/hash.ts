@@ -37,6 +37,19 @@ export class HashService {
     return computedHash === hash
   }
 
+  static async hashPasswordWithSalt(password: string): Promise<string> {
+    const { hash, salt } = await this.hashPassword(password)
+    return `${hash}:${salt}`
+  }
+
+  static async verifyPasswordWithSalt(password: string, hashWithSalt: string): Promise<boolean> {
+    const [hash, salt] = hashWithSalt.split(':')
+    if (!hash || !salt) {
+      return false
+    }
+    return this.verifyPassword(password, hash, salt)
+  }
+
   static generateToken(length: number = 32): string {
     return randomBytes(length).toString('hex')
   }

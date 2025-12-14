@@ -36,8 +36,8 @@ pattern = "*/30 * * * *"
 [env.development.vars]
 ENVIRONMENT = "development"
 FRONTEND_URL = "http://localhost:8080"
-JWT_SECRET = "devsecret123"
-JWT_REFRESH_SECRET = "devrefresh123"
+JWT_SECRET = "dev-secret-jwt-key-256-bits-for-production-use-only"
+JWT_REFRESH_SECRET = "dev-secret-refresh-key-256-bits-for-production-use-only"
 # Note: These should be set as secrets using: wrangler secret put JWT_SECRET for production
 
 # Production

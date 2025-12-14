@@ -1,34 +1,138 @@
-# dependencies (bun install)
-node_modules
+# ==============================
+# DEPENDENCIES & PACKAGES
+# ==============================
+# Node.js dependencies
+node_modules/
 
-# output
-out
-dist
+# Bun
+bun.lockb
+bun.lock
+
+# Package managers
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ==============================
+# BUILD OUTPUTS
+# ==============================
+# Build outputs
+out/
+dist/
 *.tgz
 
-# code coverage
-coverage
-*.lcov
-
-# logs
-logs
-_.log
-report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
-
-# dotenv environment variable files
-.env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
-
-# caches
-.eslintcache
-.cache
+# TypeScript
 *.tsbuildinfo
 
-# IntelliJ based IDEs
-.idea
+# ==============================
+# CLOUDFLARE & DEPLOYMENT
+# ==============================
+# Cloudflare Workers
+.wrangler/
+wrangler.toml.backup
+.env.wrangler
+
+# D1 Database
+migrations/
+*.db
+*.sqlite
+
+# R2 Buckets
+r2-uploads/
+r2-downloads/
+
+# KV Namespaces
+kv-data/
+
+# ==============================
+# DEVELOPMENT & EDITORS
+# ==============================
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Editor configurations
+.editorconfig
 
 # Finder (MacOS) folder config
 .DS_Store
+
+# ==============================
+# LOGS & CACHE
+# ==============================
+# Logs
+logs/
+*.log
+_.log
+report.[0-9]_[0-9]_[0-9]_[0-9]_.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cache
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+.turbo/
+
+# ==============================
+# TESTING
+# ==============================
+# Test coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# Test artifacts
+test-results/
+test-output/
+
+# ==============================
+# ENVIRONMENT VARIABLES
+# ==============================
+# Environment files
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.*.local
+
+# ==============================
+# SECURITY & SENSITIVE DATA
+# ==============================
+# Secrets and credentials
+*.key
+*.pem
+*.p12
+*.pfx
+.env.production
+.env.staging
+.env.*.production
+.env.*.staging
+
+# API keys and tokens
+secrets/
+credentials/
+*.env.backup
+.env.backup
+
+# ==============================
+# TEMPORARY FILES
+# ==============================
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+.temp/
+*.bak
+*.backup
+*.orig

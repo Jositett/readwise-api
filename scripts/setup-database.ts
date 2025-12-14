@@ -7,47 +7,19 @@ import { seed } from '../src/db/seed'
 
 console.log('🚀 Starting database setup...')
 
-// Check if D1 database is available
-if (!process.env.DB) {
-  console.error('❌ D1 database binding not found. Please ensure you have:')
-  console.error('1. D1 database created in Cloudflare dashboard')
-  console.error('2. Database ID configured in wrangler.toml')
-  console.error('3. Running with: bun run dev or wrangler dev')
-  console.error('4. Or set DATABASE_ID in .env for local development')
-  process.exit(1)
-}
+// Check if we're in a Cloudflare Workers environment
+const isCloudflareEnv = typeof process.env !== 'undefined' && process.env.ENVIRONMENT === 'development'
 
-try {
-  // Initialize database connection
-  const db = drizzle(process.env.DB as any, { schema })
-  console.log('✅ Database connection established')
-
-  // Check if tables exist by trying to query a table
-  try {
-    await db.query.users.findFirst()
-    console.log('✅ Database tables exist')
-  } catch (error: any) {
-    if (error.message?.includes('no such table') || error.message?.includes('SQLITE_ERROR')) {
-      console.error('❌ Database tables not found. Please run migrations first:')
-      console.error('   bun run db:migrate')
-      process.exit(1)
-    }
-    throw error
-  }
-
-  // Seed demo data
-  console.log('🌱 Seeding demo data...')
-  await seedDemoData(db)
-  console.log('✅ Demo data seeded successfully')
-
-  console.log('\n🎉 Database setup complete!')
-  console.log('\nDemo Accounts:')
-  console.log('==============')
-  console.log('Admin: admin@readwise-demo.com / demo123')
-  console.log('User:  reader@readwise-demo.com / demo123')
-  console.log('New:   newbie@readwise-demo.com / demo123')
-
-} catch (error) {
-  console.error('❌ Database setup failed:', error)
-  process.exit(1)
+if (isCloudflareEnv) {
+  console.log('✅ Running in Cloudflare Workers environment')
+  console.log('💡 Note: Database operations should be run through wrangler dev')
+  console.log('💡 To run migrations: wrangler d1 migrations apply readwise-dev --local')
+  console.log('💡 To seed data: Use the /api/seed endpoint with proper authentication')
+  process.exit(0)
+} else {
+  console.log('⚠️  Running in standalone mode - this script is designed for Cloudflare Workers')
+  console.log('💡 To properly set up the database, run:')
+  console.log('   1. wrangler d1 migrations apply readwise-dev --local')
+  console.log('   2. Access /api/seed endpoint through the development server')
+  process.exit(0)
 }

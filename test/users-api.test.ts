@@ -36,7 +36,7 @@ describe('Users API', () => {
 
       mockAuthService.getUserProfile.mockResolvedValue(mockProfile)
 
-      const response = await app.request(`/api/users/${userId}`, {
+      const response = await app.request(`/api/v1/users/${userId}`, {
         method: 'GET'
       })
 
@@ -52,7 +52,7 @@ describe('Users API', () => {
 
       mockAuthService.getUserProfile.mockResolvedValue(null)
 
-      const response = await app.request(`/api/users/${userId}`, {
+      const response = await app.request(`/api/v1/users/${userId}`, {
         method: 'GET'
       })
 
@@ -67,7 +67,7 @@ describe('Users API', () => {
 
       mockAuthService.getUserProfile.mockRejectedValue(new Error('Database error'))
 
-      const response = await app.request(`/api/users/${userId}`, {
+      const response = await app.request(`/api/v1/users/${userId}`, {
         method: 'GET'
       })
 
@@ -85,7 +85,7 @@ describe('Users API', () => {
 
       mockAuthService.getUserProfile.mockResolvedValue(mockProfile)
 
-      const response = await app.request('/api/users/me', {
+      const response = await app.request('/api/v1/users/me', {
         method: 'GET',
         headers: { 'X-User-Id': userId }
       })
@@ -98,7 +98,7 @@ describe('Users API', () => {
     })
 
     it('should return 401 when no user ID provided', async () => {
-      const response = await app.request('/api/users/me', {
+      const response = await app.request('/api/v1/users/me', {
         method: 'GET'
       })
 
@@ -113,7 +113,7 @@ describe('Users API', () => {
 
       mockAuthService.getUserProfile.mockResolvedValue(null)
 
-      const response = await app.request('/api/users/me', {
+      const response = await app.request('/api/v1/users/me', {
         method: 'GET',
         headers: { 'X-User-Id': userId }
       })
@@ -136,7 +136,7 @@ describe('Users API', () => {
 
       mockAuthService.updateProfile.mockResolvedValue(mockProfile)
 
-      const response = await app.request('/api/users/me', {
+      const response = await app.request('/api/v1/users/me', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -156,7 +156,7 @@ describe('Users API', () => {
     it('should return 401 when no user ID provided', async () => {
       const updateData = { fullName: 'Updated Name' }
 
-      const response = await app.request('/api/users/me', {
+      const response = await app.request('/api/v1/users/me', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updateData)
@@ -181,7 +181,7 @@ describe('Users API', () => {
 
       mockAuthService.updateProfile.mockRejectedValue(validationError)
 
-      const response = await app.request('/api/users/me', {
+      const response = await app.request('/api/v1/users/me', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -206,7 +206,7 @@ describe('Users API', () => {
 
       mockAuthService.updateProfile.mockRejectedValue(userNotFoundError)
 
-      const response = await app.request('/api/users/me', {
+      const response = await app.request('/api/v1/users/me', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -232,7 +232,7 @@ describe('Users API', () => {
 
       mockAuthService.changePassword.mockResolvedValue(undefined)
 
-      const response = await app.request('/api/users/change-password', {
+      const response = await app.request('/api/v1/users/change-password', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -254,7 +254,7 @@ describe('Users API', () => {
         newPassword: 'NewPassword123!'
       }
 
-      const response = await app.request('/api/users/change-password', {
+      const response = await app.request('/api/v1/users/change-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(changeData)
@@ -278,7 +278,7 @@ describe('Users API', () => {
 
       mockAuthService.changePassword.mockRejectedValue(invalidCredentialsError)
 
-      const response = await app.request('/api/users/change-password', {
+      const response = await app.request('/api/v1/users/change-password', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -305,7 +305,7 @@ describe('Users API', () => {
 
       mockAuthService.changePassword.mockRejectedValue(userNotFoundError)
 
-      const response = await app.request('/api/users/change-password', {
+      const response = await app.request('/api/v1/users/change-password', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -333,7 +333,7 @@ describe('Users API', () => {
 
       mockAuthService.changePassword.mockRejectedValue(validationError)
 
-      const response = await app.request('/api/users/change-password', {
+      const response = await app.request('/api/v1/users/change-password', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -356,7 +356,7 @@ describe('Users API', () => {
 
       mockAuthService.verifyEmail.mockResolvedValue(undefined)
 
-      const response = await app.request('/api/users/verify-email', {
+      const response = await app.request('/api/v1/users/verify-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(verifyData)
@@ -374,7 +374,7 @@ describe('Users API', () => {
 
       mockAuthService.verifyEmail.mockRejectedValue(new Error('Invalid token'))
 
-      const response = await app.request('/api/users/verify-email', {
+      const response = await app.request('/api/v1/users/verify-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(verifyData)
@@ -405,7 +405,7 @@ describe('Users API', () => {
         })
       })
 
-      const response = await app.request(`/api/users/${userId}/stats`, {
+      const response = await app.request(`/api/v1/users/${userId}/stats`, {
         method: 'GET'
       })
 
@@ -424,7 +424,7 @@ describe('Users API', () => {
         })
       })
 
-      const response = await app.request(`/api/users/${userId}/stats`, {
+      const response = await app.request(`/api/v1/users/${userId}/stats`, {
         method: 'GET'
       })
 
@@ -441,7 +441,7 @@ describe('Users API', () => {
 
       mockAuthService.getUserProfile.mockRejectedValue(new Error('Unexpected error'))
 
-      const response = await app.request(`/api/users/${userId}`, {
+      const response = await app.request(`/api/v1/users/${userId}`, {
         method: 'GET'
       })
 
@@ -456,7 +456,7 @@ describe('Users API', () => {
 
       mockAuthService.getUserProfile.mockRejectedValue(new Error('Database connection failed'))
 
-      const response = await app.request(`/api/users/${userId}`, {
+      const response = await app.request(`/api/v1/users/${userId}`, {
         method: 'GET'
       })
 
@@ -469,7 +469,7 @@ describe('Users API', () => {
 
   describe('Edge Cases', () => {
     it('should handle empty user ID', async () => {
-      const response = await app.request('/api/users/', {
+      const response = await app.request('/api/v1/users/', {
         method: 'GET'
       })
 
@@ -482,7 +482,7 @@ describe('Users API', () => {
 
       mockAuthService.getUserProfile.mockResolvedValue(mockProfile)
 
-      const response = await app.request(`/api/users/${encodeURIComponent(userId)}`, {
+      const response = await app.request(`/api/v1/users/${encodeURIComponent(userId)}`, {
         method: 'GET'
       })
 
@@ -498,7 +498,7 @@ describe('Users API', () => {
 
       mockAuthService.getUserProfile.mockResolvedValue(mockProfile)
 
-      const response = await app.request(`/api/users/${userId}`, {
+      const response = await app.request(`/api/v1/users/${userId}`, {
         method: 'GET'
       })
 

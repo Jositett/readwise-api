@@ -40,7 +40,7 @@ describe('Authentication API', () => {
       // Set up the mock to return the expected result
       mockAuthService.register.mockResolvedValue(mockResult)
 
-      const response = await app.request('/api/auth/register', {
+      const response = await app.request('/api/v1/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(userData)
@@ -71,7 +71,7 @@ describe('Authentication API', () => {
 
       mockAuthService.register.mockRejectedValue(validationError)
 
-      const response = await app.request('/api/auth/register', {
+      const response = await app.request('/api/v1/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(invalidData)
@@ -95,7 +95,7 @@ describe('Authentication API', () => {
 
       mockAuthService.register.mockRejectedValue(new Error('Database error'))
 
-      const response = await app.request('/api/auth/register', {
+      const response = await app.request('/api/v1/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(userData)
@@ -126,7 +126,7 @@ describe('Authentication API', () => {
 
       mockAuthService.login.mockResolvedValue(mockResult)
 
-      const response = await app.request('/api/auth/login', {
+      const response = await app.request('/api/v1/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(loginData)
@@ -154,7 +154,7 @@ describe('Authentication API', () => {
 
       mockAuthService.login.mockRejectedValue(validationError)
 
-      const response = await app.request('/api/auth/login', {
+      const response = await app.request('/api/v1/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(invalidData)
@@ -178,7 +178,7 @@ describe('Authentication API', () => {
 
       mockAuthService.login.mockRejectedValue(invalidCredentialsError)
 
-      const response = await app.request('/api/auth/login', {
+      const response = await app.request('/api/v1/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(loginData)
@@ -198,7 +198,7 @@ describe('Authentication API', () => {
 
       mockAuthService.login.mockRejectedValue(new Error('Server error'))
 
-      const response = await app.request('/api/auth/login', {
+      const response = await app.request('/api/v1/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(loginData)
@@ -229,7 +229,7 @@ describe('Authentication API', () => {
         JWTService: vi.fn(() => mockJWTService)
       }))
 
-      const response = await app.request('/api/auth/refresh', {
+      const response = await app.request('/api/v1/auth/refresh', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${refreshToken}`,
@@ -245,7 +245,7 @@ describe('Authentication API', () => {
     })
 
     it('should return 400 when no refresh token provided', async () => {
-      const response = await app.request('/api/auth/refresh', {
+      const response = await app.request('/api/v1/auth/refresh', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' }
       })
@@ -267,7 +267,7 @@ describe('Authentication API', () => {
         JWTService: vi.fn(() => mockJWTService)
       }))
 
-      const response = await app.request('/api/auth/refresh', {
+      const response = await app.request('/api/v1/auth/refresh', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${refreshToken}`,
@@ -288,7 +288,7 @@ describe('Authentication API', () => {
 
       mockAuthService.forgotPassword.mockResolvedValue(undefined)
 
-      const response = await app.request('/api/auth/forgot-password', {
+      const response = await app.request('/api/v1/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(emailData)
@@ -310,7 +310,7 @@ describe('Authentication API', () => {
 
       mockAuthService.forgotPassword.mockRejectedValue(validationError)
 
-      const response = await app.request('/api/auth/forgot-password', {
+      const response = await app.request('/api/v1/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(invalidData)
@@ -328,7 +328,7 @@ describe('Authentication API', () => {
 
       mockAuthService.forgotPassword.mockRejectedValue(new Error('Email service error'))
 
-      const response = await app.request('/api/auth/forgot-password', {
+      const response = await app.request('/api/v1/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(emailData)
@@ -350,7 +350,7 @@ describe('Authentication API', () => {
 
       mockAuthService.resetPassword.mockResolvedValue(undefined)
 
-      const response = await app.request('/api/auth/reset-password', {
+      const response = await app.request('/api/v1/auth/reset-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(resetData)
@@ -375,7 +375,7 @@ describe('Authentication API', () => {
 
       mockAuthService.resetPassword.mockRejectedValue(validationError)
 
-      const response = await app.request('/api/auth/reset-password', {
+      const response = await app.request('/api/v1/auth/reset-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(invalidData)
@@ -399,7 +399,7 @@ describe('Authentication API', () => {
 
       mockAuthService.resetPassword.mockRejectedValue(invalidCredentialsError)
 
-      const response = await app.request('/api/auth/reset-password', {
+      const response = await app.request('/api/v1/auth/reset-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(resetData)
@@ -419,7 +419,7 @@ describe('Authentication API', () => {
 
       mockAuthService.resetPassword.mockRejectedValue(new Error('Database error'))
 
-      const response = await app.request('/api/auth/reset-password', {
+      const response = await app.request('/api/v1/auth/reset-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(resetData)
@@ -442,7 +442,7 @@ describe('Authentication API', () => {
 
       mockAuthService.changePassword.mockResolvedValue(undefined)
 
-      const response = await app.request('/api/auth/change-password', {
+      const response = await app.request('/api/v1/auth/change-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(changeData)
@@ -470,7 +470,7 @@ describe('Authentication API', () => {
 
       mockAuthService.changePassword.mockRejectedValue(invalidCredentialsError)
 
-      const response = await app.request('/api/auth/change-password', {
+      const response = await app.request('/api/v1/auth/change-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(changeData)
@@ -494,7 +494,7 @@ describe('Authentication API', () => {
 
       mockAuthService.changePassword.mockRejectedValue(userNotFoundError)
 
-      const response = await app.request('/api/auth/change-password', {
+      const response = await app.request('/api/v1/auth/change-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(changeData)
@@ -523,7 +523,7 @@ describe('Authentication API', () => {
 
       mockAuthService.updateProfile.mockResolvedValue(mockProfile)
 
-      const response = await app.request('/api/auth/profile', {
+      const response = await app.request('/api/v1/auth/profile', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updateData)
@@ -551,7 +551,7 @@ describe('Authentication API', () => {
 
       mockAuthService.updateProfile.mockRejectedValue(userNotFoundError)
 
-      const response = await app.request('/api/auth/profile', {
+      const response = await app.request('/api/v1/auth/profile', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updateData)
@@ -571,7 +571,7 @@ describe('Authentication API', () => {
 
       mockAuthService.getUserProfile.mockResolvedValue(mockProfile)
 
-      const response = await app.request(`/api/auth/profile/${userId}`, {
+      const response = await app.request(`/api/v1/auth/profile/${userId}`, {
         method: 'GET'
       })
 
@@ -587,7 +587,7 @@ describe('Authentication API', () => {
 
       mockAuthService.getUserProfile.mockResolvedValue(null)
 
-      const response = await app.request(`/api/auth/profile/${userId}`, {
+      const response = await app.request(`/api/v1/auth/profile/${userId}`, {
         method: 'GET'
       })
 
@@ -604,7 +604,7 @@ describe('Authentication API', () => {
 
       mockAuthService.verifyEmail.mockResolvedValue(undefined)
 
-      const response = await app.request('/api/auth/verify-email', {
+      const response = await app.request('/api/v1/auth/verify-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(verifyData)
@@ -622,7 +622,7 @@ describe('Authentication API', () => {
 
       mockAuthService.verifyEmail.mockRejectedValue(new Error('Invalid token'))
 
-      const response = await app.request('/api/auth/verify-email', {
+      const response = await app.request('/api/v1/auth/verify-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(verifyData)
@@ -640,7 +640,7 @@ describe('Authentication API', () => {
       // Mock an unexpected error in register
       mockAuthService.register.mockRejectedValue(new Error('Unexpected error'))
 
-      const response = await app.request('/api/auth/register', {
+      const response = await app.request('/api/v1/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -34,6 +34,20 @@ const mockKVNamespace = {
 globalThis.DB = mockD1Database;
 globalThis.KV = mockKVNamespace;
 
+// Mock Cloudflare environment for tests
+const mockEnv = {
+  DB: mockD1Database,
+  KV: mockKVNamespace,
+  JWT_SECRET: 'test-jwt-secret-key-for-testing',
+  JWT_REFRESH_SECRET: 'test-jwt-refresh-secret-key-for-testing',
+  EMAIL_API_KEY: 'test-email-api-key',
+  RESEND_API_KEY: 'test-resend-api-key',
+  NODE_ENV: 'test'
+};
+
+// Set global environment
+globalThis.ENV = mockEnv;
+
 // Import service mock factory
 import { ServiceMockFactory, MockStateManager, MockResolutionMonitor } from './mocks/service-mocks';
 
@@ -662,6 +676,16 @@ const mockDb = {
   
   // Add schema reference for tests that need it
   schema: {},
+  
+  // Add proper Drizzle ORM methods for compatibility
+  get: vi.fn().mockImplementation(() => Promise.resolve(null)),
+  all: vi.fn().mockImplementation(() => Promise.resolve([])),
+  run: vi.fn().mockImplementation(() => Promise.resolve({ changes: 0, lastInsertRowid: 1 })),
+  first: vi.fn().mockImplementation(() => Promise.resolve(null)),
+  orderBy: vi.fn().mockImplementation(() => mockDb),
+  limit: vi.fn().mockImplementation(() => mockDb),
+  offset: vi.fn().mockImplementation(() => mockDb),
+  where: vi.fn().mockImplementation(() => mockDb),
 };
 
 // Setup console for testing
@@ -933,8 +957,8 @@ export function mountRoutes(app: Hono) {
   const { authRoutes } = require('../src/routes/auth');
   const { contentRoutes } = require('../src/routes/content');
   
-  app.route('/api/auth', authRoutes);
-  app.route('/api/content', contentRoutes);
+  app.route('/api/v1/auth', authRoutes);
+  app.route('/api/v1/content', contentRoutes);
   
   return app;
 }

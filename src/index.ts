@@ -63,7 +63,7 @@ console.log('DEBUG: All global middleware applied successfully')
 app.get('/health', (c) => {
   return c.json({
     success: true,
-    message: 'Readera API is healthy',
+    message: 'ReadWise API is healthy',
     timestamp: new Date().toISOString(),
     version: process.env.npm_package_version ?? '1.0.0',
     environment: process.env.ENVIRONMENT ?? 'development'

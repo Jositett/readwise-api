@@ -52,7 +52,8 @@ export class AuthService {
         throw new EmailAlreadyExistsError('Email already registered')
       }
 
-      // Create user (no password hashing since schema doesn't have password field)
+      // Create user with hashed password
+      const passwordHash = await HashService.hashPasswordWithSalt(validatedData.password)
       const [newUser] = await this.db.insert(users).values({
         id: crypto.randomUUID(),
         email: validatedData.email,
@@ -61,7 +62,7 @@ export class AuthService {
         role: 'user',
         isActive: true,
         isVerified: false,
-        passwordHash: '' // Add missing field
+        passwordHash: passwordHash
       }).returning()
 
       if (!newUser) {
@@ -119,8 +120,15 @@ export class AuthService {
         throw new InvalidCredentialsError('Account is deactivated')
       }
 
-      // For now, skip password verification since schema doesn't have password field
-      // In a real application, you would need to add password field to schema
+      // Verify password using HashService
+      if (!user.passwordHash) {
+        throw new InvalidCredentialsError('Invalid email or password')
+      }
+
+      const passwordValid = await HashService.verifyPasswordWithSalt(validatedCredentials.password, user.passwordHash)
+      if (!passwordValid) {
+        throw new InvalidCredentialsError('Invalid email or password')
+      }
 
       // Generate tokens
       const tokens = await this.jwtService.generateTokens(user.id, user.email, user.role as 'user' | 'admin')

@@ -67,12 +67,12 @@ async function createDemoUsers(db: Database) {
   const users = []
 
   // Admin User - Full access, extensive reading history
-  const adminPassword = await HashService.hashPassword('demo123')
+  const adminPassword = await HashService.hashPasswordWithSalt('demo123')
   const admin = await db.insert(schema.users).values({
     id: 'demo-admin-001',
     username: 'admin_demo',
-    email: 'admin@readwise-demo.com',
-    passwordHash: adminPassword.hash,
+    email: 'admin@readera-demo.com',
+    passwordHash: adminPassword,
     displayName: 'Alex Administrator',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=admin',
     role: 'admin',
@@ -113,12 +113,12 @@ async function createDemoUsers(db: Database) {
   users.push(admin[0])
 
   // Regular User - Standard user with personal library
-  const regularPassword = await HashService.hashPassword('demo123')
+  const regularPassword = await HashService.hashPasswordWithSalt('demo123')
   const regular = await db.insert(schema.users).values({
     id: 'demo-user-001',
     username: 'reader_demo',
     email: 'reader@readwise-demo.com',
-    passwordHash: regularPassword.hash,
+    passwordHash: regularPassword,
     displayName: 'Sarah Reader',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=sarah',
     role: 'user',
@@ -159,12 +159,12 @@ async function createDemoUsers(db: Database) {
   users.push(regular[0])
 
   // New User - Recently registered, minimal data
-  const newUserPassword = await HashService.hashPassword('demo123')
+  const newUserPassword = await HashService.hashPasswordWithSalt('demo123')
   const newUser = await db.insert(schema.users).values({
     id: 'demo-new-001',
     username: 'newbie_demo',
     email: 'newbie@readwise-demo.com',
-    passwordHash: newUserPassword.hash,
+    passwordHash: newUserPassword,
     displayName: 'Jordan Newbie',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=jordan',
     role: 'user',
